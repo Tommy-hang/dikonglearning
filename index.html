@@ -634,8 +634,11 @@
     .bottom-nav { display: block; }
     .btn-print { display: none; }
     .brand-stat { display: none; }
-    .topbar-inner { padding: 6px 12px 0; }
-    .topbar-row { padding-bottom: 6px; min-height: 40px; }
+    .topbar-inner { padding: 6px 10px 0; }
+    .topbar-row { padding-bottom: 6px; min-height: 40px; gap: 6px; }
+    .brand h1 { font-size: 15px; }
+    .top-actions { gap: 5px; }
+    .top-actions .btn-sm { padding: 5px 8px; font-size: 12.5px; }
     .container { padding: 14px 12px calc(86px + var(--safe-bottom)); }
     .card, .sa-card, .q-card { padding: 14px; }
     .focus-card { padding: 18px 16px 20px; }
@@ -680,10 +683,13 @@
   .zen-dock {
     display: none;
     position: fixed;
-    right: 14px;
+    right: 12px;
     bottom: calc(14px + var(--safe-bottom));
     z-index: 95;
-    background: rgba(255, 255, 255, 0.93);
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-strong);
@@ -913,7 +919,7 @@
     <div class="grid-2" style="margin-bottom:14px;">
       <div class="diagram-card">
         <h4>1. 三种高度基准（5880m 高山一图秒懂）</h4>
-        <svg viewBox="0 0 420 205" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+        <svg viewBox="0 0 420 205" width="420" height="205" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
           <rect x="2" y="2" width="416" height="201" rx="8" fill="#faf9f6" stroke="#e5e2d9"/>
           <rect x="16" y="14" width="388" height="26" rx="5" fill="#ffffff" stroke="#e5e2d9"/>
           <text x="26" y="31" font-size="12.5" fill="#4b5563">压力高度：高于标准基准气压面 (1013.25 hPa)</text>
@@ -935,7 +941,7 @@
 
       <div class="diagram-card">
         <h4>2. 空域分类与融合审批（E 类是管制！）</h4>
-        <svg viewBox="0 0 420 205" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+        <svg viewBox="0 0 420 205" width="420" height="205" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
           <rect x="2" y="2" width="416" height="201" rx="8" fill="#faf9f6" stroke="#e5e2d9"/>
           <rect x="14" y="14" width="194" height="108" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
           <text x="24" y="36" font-size="13.5" font-weight="700" fill="#b91c1c">管制空域：A B C D E</text>
@@ -958,7 +964,7 @@
 
       <div class="diagram-card">
         <h4>3. 飞控三层闭环（外管路 → 中管姿 → 内管动）</h4>
-        <svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+        <svg viewBox="0 0 420 190" width="420" height="190" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
           <rect x="2" y="2" width="416" height="186" rx="8" fill="#faf9f6" stroke="#e5e2d9"/>
           <rect x="14" y="20" width="116" height="84" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
           <text x="72" y="44" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">制导回路</text>
@@ -985,7 +991,7 @@
 
       <div class="diagram-card">
         <h4>4. 四旋翼运动原理（对角同向、相邻反向）</h4>
-        <svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+        <svg viewBox="0 0 420 190" width="420" height="190" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
           <rect x="2" y="2" width="416" height="186" rx="8" fill="#faf9f6" stroke="#e5e2d9"/>
           <line x1="66" y1="48" x2="154" y2="132" stroke="#4b5563" stroke-width="3.5"/>
           <line x1="154" y1="48" x2="66" y2="132" stroke="#4b5563" stroke-width="3.5"/>
@@ -998,11 +1004,11 @@
           <text x="154" y="53" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">CCW ↺</text>
           <circle cx="66" cy="132" r="22" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
           <text x="66" y="137" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">CCW ↺</text>
-          <text x="206" y="42" font-size="13" fill="#1f2328">• <b>总拉力增减</b> → 垂直升降</text>
-          <text x="206" y="68" font-size="13" fill="#1f2328">• <b>左右拉力差</b> → 滚转运动</text>
-          <text x="206" y="94" font-size="13" fill="#1f2328">• <b>前后拉力差</b> → 俯仰运动</text>
-          <text x="206" y="120" font-size="13" fill="#1f2328">• <b>正反组力矩差</b> → 偏航运动</text>
-          <text x="20" y="172" font-size="12" fill="#4b5563">悬停反扭矩抵消，减小陀螺效应 · 转动(欧拉方程)<b>必考转动惯量</b></text>
+          <text x="206" y="42" font-size="13" fill="#1f2328">• <tspan font-weight="700">总拉力增减</tspan> → 垂直升降</text>
+          <text x="206" y="68" font-size="13" fill="#1f2328">• <tspan font-weight="700">左右拉力差</tspan> → 滚转运动</text>
+          <text x="206" y="94" font-size="13" fill="#1f2328">• <tspan font-weight="700">前后拉力差</tspan> → 俯仰运动</text>
+          <text x="206" y="120" font-size="13" fill="#1f2328">• <tspan font-weight="700">正反组力矩差</tspan> → 偏航运动</text>
+          <text x="20" y="172" font-size="12" fill="#4b5563">悬停反扭矩抵消，减小陀螺效应 · 转动(欧拉方程)<tspan font-weight="700" fill="#b91c1c">必考转动惯量</tspan></text>
         </svg>
       </div>
     </div>

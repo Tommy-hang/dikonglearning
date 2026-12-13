@@ -153,10 +153,13 @@
   .zen-dock {
     display: none;
     position: fixed;
-    right: 14px;
+    right: 12px;
     bottom: calc(14px + var(--safe-bottom));
     z-index: 95;
-    background: rgba(255, 255, 255, 0.92);
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-strong);
@@ -330,7 +333,24 @@
   }
   .figure-title { font-size: 14.5px; font-weight: 700; color: var(--ink); }
   .figure-cap { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+  .svg-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    border-radius: 8px;
+  }
   .figure svg { display: block; width: 100%; height: auto; }
+  .svg-hint {
+    display: none;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    text-align: right;
+    margin-bottom: 4px;
+  }
+  @media (max-width: 680px) {
+    .svg-scroll svg { width: 660px; max-width: none; height: auto; }
+    .svg-hint { display: block; }
+  }
 
   /* Interactive Segmented Buttons inside Figures */
   .seg-group { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -429,7 +449,9 @@
 
     <div class="figure" style="margin-bottom:10px;">
       <div class="figure-head"><span class="figure-title">图 0 · 全书 5 幕因果逻辑全景图（先建立脑内地图）</span></div>
-      <svg viewBox="0 0 760 158" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+      <div class="svg-hint">← 手机端可左右滑动看清晰原图 →</div>
+      <div class="svg-scroll">
+      <svg viewBox="0 0 760 158" width="760" height="158" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
         <rect x="2" y="2" width="756" height="154" rx="10" fill="#ffffff" stroke="#e5dfd2"/>
         <!-- 5 Boxes -->
         <rect x="16" y="24" width="128" height="106" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
@@ -476,6 +498,7 @@
         <text x="680" y="104" font-size="11.5" fill="#374151" text-anchor="middle">低慢小/AOA/TDOA</text>
         <text x="680" y="122" font-size="11" font-weight="700" fill="#1f2328" text-anchor="middle">回答：怎么赚钱防黑飞？</text>
       </svg>
+      </div>
     </div>
     <p style="font-size:14px;color:var(--ink-3);margin-bottom:0;">
       📖 <b>建议读法</b>：按顺序花 35–45 分钟把这 5 幕像看故事一样通读一遍（所有必背数字和难点都已嵌入正文），每看完一幕点底部的跳转按钮去抽背验收，你会发现原本死记不住的概念瞬间就串起来了。
@@ -492,7 +515,7 @@
 
     <h3>1. 先看清“低空经济”到底是什么，和通用航空什么关系？</h3>
     <p>
-      拆开两个词：<b>低空技术 + 经济活动</b>。所以<span class="kw">低空经济</span>是以<span class="kw">低空无人机和有人飞行器</span>为主要依托，以飞行技术和信息技术为基础，在经济层面围绕<span class="kw">载人、运货（载货）及特殊作业</span>，涵盖<span class="kw">飞行、制造、维护、运营和服务</span>的综合性产业链，是国家“<span class="kw">新质生产力</span>”的代表。
+      拆开两个词：<b>低空技术 + 经济活动</b>。所以<span class="kw">低空经济</span>是以<span class="kw">低空无人机和有人飞行器</span>为主要依托，以飞行技术和信息技术为基础，在经济层面围绕<span class="kw">载人、运货（载货）及特殊作业</span>，涵盖<span class="kw">设计制造、飞行运营、维修保障、空管服务、数据服务和应用场景</span>的综合性产业链，是国家“<span class="kw">新质生产力</span>”的代表。
     </p>
     <p>
       它和传统<span class="kw">通用航空</span>不是平行的，而是<b>“包含并向外扩张”</b>的关系：低空经济<span class="kw">覆盖通用航空中的低空活动</span>，并扩展到了无人机、eVTOL 及其完整产业链（三者在原材料、零部件、整机制造等中上游环节高度关联）。
@@ -502,7 +525,9 @@
 
     <div class="figure">
       <div class="figure-head"><span class="figure-title">图 1 · 垂直高度电梯与空域分类剖面全图（背这一张图 = 拿下 15 道考题）</span></div>
-      <svg viewBox="0 0 760 355" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+      <div class="svg-hint">← 手机端可左右滑动看清晰原图 →</div>
+      <div class="svg-scroll">
+      <svg viewBox="0 0 760 355" width="760" height="355" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
         <rect x="2" y="2" width="756" height="351" rx="10" fill="#ffffff" stroke="#e5dfd2"/>
         <!-- Bands -->
         <!-- Band A: >6000m -->
@@ -555,11 +580,12 @@
         <!-- Bottom Right: 3 Altitude Refs -->
         <rect x="474" y="222" width="272" height="118" rx="8" fill="#f8f6f0" stroke="#d1ccc0"/>
         <text x="486" y="244" font-size="13" font-weight="700" fill="#1f2328">🧭 三种高度基准（绝不混淆）</text>
-        <text x="486" y="266" font-size="12" fill="#1f2328">• <b>真实高度 AGL</b>：距<tspan fill="#166534" font-weight="700">当地地面</tspan>垂直距离</text>
-        <text x="486" y="287" font-size="12" fill="#1f2328">• <b>绝对高度 AMSL</b>：高于<tspan fill="#1d4ed8" font-weight="700">平均海平面</tspan></text>
-        <text x="486" y="308" font-size="12" fill="#1f2328">• <b>压力高度</b>：高于<tspan fill="#92400e" font-weight="700">标准气压面</tspan></text>
+        <text x="486" y="266" font-size="12" fill="#1f2328">• <tspan font-weight="700">真实高度 AGL</tspan>：距<tspan fill="#166534" font-weight="700">当地地面</tspan>垂直距离</text>
+        <text x="486" y="287" font-size="12" fill="#1f2328">• <tspan font-weight="700">绝对高度 AMSL</tspan>：高于<tspan fill="#1d4ed8" font-weight="700">平均海平面</tspan></text>
+        <text x="486" y="308" font-size="12" fill="#1f2328">• <tspan font-weight="700">压力高度</tspan>：高于<tspan fill="#92400e" font-weight="700">标准气压面</tspan></text>
         <text x="498" y="326" font-size="11.5" fill="#756e62">(1013.25 hPa / 29.92 英寸汞柱)</text>
       </svg>
+      </div>
       <div class="figure-cap">
         <b>逻辑串记</b>：高原地面海拔 3000m、飞机真高 100m → AGL=100m、AMSL≈3100m。在 5880m 非管制高山，因为 120m 管制线按 <b>AGL 真高</b>算且总海拔 5880+120=6000m 未触碰 6000m 高空红线，所以<b>法规上理论可飞</b>（但工程实际仍须校验升限、稀薄空气动力裕度与抗风性）。
       </div>
@@ -568,8 +594,9 @@
     <div class="box box-trap">
       <span class="box-title">⚠️ 第一幕必防的 3 个致命空域陷阱</span>
       1. <b>E 类空域归属（往年题库连错 3 题！）</b>：依据《国家空域基础分类方法》，<b>管制空域 = A、B、C、D、E 类</b>，<b>非管制空域 = G、W 类</b>。且 A–G 类飞行要求主要针对有人机，无人机按《暂行条例》执行，《条例》划设的无人机管制空域<b>不等同于</b>通用空域分类中的管制空域。<br>
-      2. <b>“120 米以下”不等于一定能飞！</b>因为地面还有 <b>7 类法定管制区域</b>（真高再低也得批）——按“三怕”记牢：① <b>怕撞飞机</b>（机场及周边）；② <b>怕泄密涉国安</b>（国界/实控/边境线向我方一侧、军事禁区/管理区/监管场所等涉密单位）；③ <b>怕炸/怕断电断水/怕电磁干扰/怕毁文物</b>（重要军工、核设施、易燃易爆危险品与可燃重要物资仓储；发电厂/变电站/高铁/交通水利枢纽及饮用水源保护区；射电天文台/卫星测控站/雷达站等电磁保护设施；重要革命纪念地和不可移动文物）。<br>
-      3. <b>谁定、谁公布、谁发情报？</b>各级空管机构<b>确定</b> → 设区的<span class="kw">市级以上人民政府</span><b>公布</b> → 民航管理部门等发布<b>航行情报</b>。管制空域以外供微/轻/小型飞行的叫<span class="kw">适飞空域</span>（不是“适航空域”）。
+      2. <b>“120 米以下”不等于一定能飞！</b>因为地面还有 <b>8 类法定管制区域</b>（真高再低也得批）——按“三怕”记牢：① <b>怕撞飞机</b>（机场及周边）；② <b>怕泄密涉国安</b>（国界/实控/边境线向我方一侧、军事禁区/管理区/监管场所等涉密单位）；③ <b>怕炸/怕断电断水/怕电磁干扰/怕毁文物</b>（重要军工、核设施、易燃易爆危险品与可燃重要物资仓储；发电厂/变电站/加油气站/供水厂/公共交通与航电水利枢纽/港口/高速/铁路电气化线路及<b>饮用水水源保护区</b>；射电天文台/卫星测控站/航空无线电导航台/雷达站等电磁保护设施；重要革命纪念地和不可移动文物；国家空管领导机构规定的其他区域）。<br>
+      3. <b>谁定、谁公布、谁发情报？</b>各级空管机构<b>确定</b> → 设区的<span class="kw">市级以上人民政府</span><b>公布</b> → 民航管理部门等发布<b>航行情报</b>。管制空域以外供微/轻/小型飞行的叫<span class="kw">适飞空域</span>（不是“适航空域”）。<br>
+      4. <b>合法运行典型限制关系（4 步校验链）</b>：明确任务和机型 → 确认实名登记、操控人员资格、空域与临时禁限飞区 → 判断是否需要申请批准 → 符合机动、气象、通信、避障和应急条件后运行。
     </div>
 
     <h3>3. 把“五级分类 + 融合飞行 + 适航四证 + 2026 新政”串成四道安检门</h3>
@@ -610,7 +637,9 @@
 
     <div class="figure">
       <div class="figure-head"><span class="figure-title">图 2 · 飞行器权衡象限 &amp; eVTOL 四构型演进阶梯</span></div>
-      <svg viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+      <div class="svg-hint">← 手机端可左右滑动看清晰原图 →</div>
+      <div class="svg-scroll">
+      <svg viewBox="0 0 760 285" width="760" height="285" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
         <rect x="2" y="2" width="756" height="281" rx="10" fill="#ffffff" stroke="#e5dfd2"/>
         <!-- Left Quadrant: Platform Tradeoff -->
         <text x="20" y="26" font-size="13.5" font-weight="700" fill="#1f2328">一、经典构型权衡（省场地 vs 省电远航）</text>
@@ -648,25 +677,26 @@
         <text x="380" y="26" font-size="13.5" font-weight="700" fill="#1f2328">二、eVTOL 四构型演进（从简到强）</text>
 
         <rect x="380" y="42" width="362" height="48" rx="7" fill="#f8f6f0" stroke="#d1ccc0"/>
-        <text x="392" y="62" font-size="12.5" font-weight="700" fill="#1f2328">1. 多旋翼（不倾转）</text>
-        <text x="530" y="62" font-size="11.5" fill="#4b5563">多组旋翼升力，倾斜机身前飞</text>
-        <text x="392" y="80" font-size="11.5" fill="#756e62">优：悬停强、最成熟 · 劣：巡航效率和航程受限 → 观光/短途/山区</text>
+        <text x="392" y="62" font-size="12" font-weight="700" fill="#1f2328">1. 多旋翼（不倾转）</text>
+        <text x="524" y="62" font-size="11" fill="#4b5563">多组旋翼升力，倾斜机身前飞</text>
+        <text x="392" y="80" font-size="10.8" fill="#756e62">优：悬停强、最成熟 · 劣：巡航效率与航程受限 → 观光/短途</text>
 
         <rect x="380" y="99" width="362" height="48" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>
-        <text x="392" y="119" font-size="12.5" font-weight="700" fill="#1d4ed8">2. 独立推力（各干各的）</text>
-        <text x="546" y="119" font-size="11.5" fill="#374151">升力系统与前推系统完全独立</text>
-        <text x="392" y="137" font-size="11.5" fill="#1e3a8a">优：气动干扰小、结构明确 · 劣：巡航背着死重 → 中短途通用</text>
+        <text x="392" y="119" font-size="12" font-weight="700" fill="#1d4ed8">2. 独立推力（各干各的）</text>
+        <text x="540" y="119" font-size="11" fill="#374151">升力与前推系统完全独立</text>
+        <text x="392" y="137" font-size="10.8" fill="#1e3a8a">优：气动干扰小、结构明确 · 劣：巡航背负死重 → 中短途通用</text>
 
         <rect x="380" y="156" width="362" height="48" rx="7" fill="#fffbeb" stroke="#fde68a"/>
-        <text x="392" y="176" font-size="12.5" font-weight="700" fill="#92400e">3. 复合推力（部分倾转）</text>
-        <text x="546" y="176" font-size="11.5" fill="#374151">部分装置倾转，其余仅提供升力</text>
-        <text x="392" y="194" font-size="11.5" fill="#78350f">优：兼顾垂起与巡航效率 · 劣：集成与气动要求高 → 城市交通/应急/物流</text>
+        <text x="392" y="176" font-size="12" font-weight="700" fill="#92400e">3. 复合推力（部分倾转）</text>
+        <text x="540" y="176" font-size="11" fill="#374151">部分装置倾转，其余仅升力</text>
+        <text x="392" y="194" font-size="10.8" fill="#78350f">优：兼顾垂起与巡航效率 · 劣：集成气动要求高 → 城市/应急/物流</text>
 
         <rect x="380" y="213" width="362" height="52" rx="7" fill="#dcfce7" stroke="#4ade80"/>
-        <text x="392" y="233" font-size="12.5" font-weight="700" fill="#166534">4. 倾转推力（全部倾转 · 未来主流）</text>
-        <text x="612" y="233" font-size="11.5" fill="#166534">所有推进装置垂直↔水平</text>
-        <text x="392" y="253" font-size="11.5" fill="#15803d">优：巡航速度、效率、航程最高 · 劣：倾转机构与过渡控制最复杂 → 中长距运输</text>
+        <text x="392" y="233" font-size="12" font-weight="700" fill="#166534">4. 倾转推力（全倾转 · 主流）</text>
+        <text x="564" y="233" font-size="11" fill="#166534">全部推进装置垂直↔水平</text>
+        <text x="392" y="253" font-size="10.8" fill="#15803d">优：巡航速度效率航程最高 · 劣：过渡控制最复杂 → 中长距运输</text>
       </svg>
+      </div>
     </div>
 
     <div class="box box-why">
@@ -695,10 +725,20 @@
         <tbody>
           <tr><td><b>肌肉骨骼</b></td><td>平台动力与机体</td><td>无刷电机（BLDC，KV值配桨）+ <b>电调 ESC</b>（将飞控 PWM/DShot 信号转为三相交流电驱电机）+ 螺旋桨 + 动力电池。</td></tr>
           <tr><td><b>内耳平衡+眼睛</b></td><td>导航与感知载荷</td><td><b>导航 4 件套</b>：<b>IMU</b>(3轴陀螺+3轴加计)、<b>GNSS/RTK</b>(厘米级)、<b>气压计</b>(相对高度±0.1m，怕气流温度)、<b>磁罗盘</b>(航向，怕金属电磁干扰)。<br><b>感知与任务载荷</b>：<b>视觉+VIO</b>（<span class="kw">GPS 拒止首选</span>，提供<b>语义信息</b>）、<b>LiDAR</b>（±5cm三维点云穿植被，提供<b>几何结构</b>）、<b>77 GHz 毫米波雷达</b>（穿透雨雾烟尘全天候避障）、<b>光电吊舱</b>（可见光+红外+测距）、<b>多/高光谱</b>（NDVI植被指数）、<b>SAR 合成孔径雷达</b>（微波成像，<span class="kw">全天时全天候穿透云雨雾</span>）。</td></tr>
-          <tr><td><b>大脑与神经</b></td><td>飞控 + 三条数据链</td><td>飞控是“<span class="kw">四遥</span>”（遥测/遥控/遥调/遥信）执行中枢；三条链路：<b>遥控 RC</b>（2.4/5.8GHz 上传指令，≤30ms）、<b>遥测 Telemetry</b>（433/915MHz 下传姿态电量，事实协议标准 <span class="kw">MAVLink</span>，v2 引入签名校验防劫持）、<b>图传 Video</b>（回传视频）；抗干扰靠扩频/跳频/加密。研发仿真分 <b>SITL</b>（纯软件跑 PC）与 <b>HITL</b>（真实飞控硬件接入测故障注入）。</td></tr>
+          <tr><td><b>大脑与神经</b></td><td>飞控 + 三条数据链</td><td>飞控是“<span class="kw">四遥</span>”（遥测/遥控/遥调/遥信）执行中枢；三条链路：<b>遥控 RC</b>（2.4/5.8GHz 上传指令，≤30ms）、<b>遥测 Telemetry</b>（433/915MHz 下传姿态电量，事实协议标准 <span class="kw">MAVLink</span>，v2 引入签名校验防劫持）、<b>图传 Video</b>（回传视频）；链路关键指标为<b>通信距离、带宽、时延、误码率、抗干扰和备用链路</b>（扩频/跳频/加密）。研发仿真分 <b>SITL</b>（纯软件跑 PC）与 <b>HITL</b>（真实飞控硬件接入测故障注入）。</td></tr>
           <tr><td><b>后方指挥部</b></td><td>地面站 GCS（6 组成）</td><td>记“<b>3 个控制站 + 分发 + 链路终端 + 中央规划机</b>”：① <b>系统控制站</b>（健康告警）、② <b>飞行器操作控制站</b>（航迹姿态指令）、③ <b>任务载荷控制站</b>（吊舱雷达控制）、④ <b>数据分发与分析系统</b>、⑤ <b>数据链路地面终端</b>、⑥ <b>中央处理与任务规划计算机</b>（轻小型集成便携地面站）。当前适航与法规强制要求保持“<span class="kw">人在回路监督</span>”。</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="box box-chain">
+      <span class="box-title">🧭 系统选择逻辑速查（6 类任务需求 → 怎么选型？）</span>
+      • <b>悬停和精细作业</b> → 旋翼、多旋翼；<br>
+      • <b>长航程、大面积覆盖</b> → 固定翼、复合翼；<br>
+      • <b>无跑道且需要较快巡航</b> → 垂直起降固定翼、倾转推进 eVTOL；<br>
+      • <b>城市短途载人</b> → 具有适航基础的安全冗余 eVTOL；<br>
+      • <b>大面积农田植保</b> → 重点看载重、作业流量、喷施均匀性、续航与田间补给效率；<br>
+      • <b>灾区搜救</b> → 重点看垂直起降、抗风、红外探测、通信和自主避障。
     </div>
 
     <div class="act-foot">
@@ -748,7 +788,9 @@
         <button class="seg-btn" data-pid="i">🐢 Ki（积分）过大</button>
         <button class="seg-btn" data-pid="d">⚡ Kd（微分）过大</button>
       </div>
-      <svg viewBox="0 0 720 205" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+      <div class="svg-hint">← 手机端可左右滑动看清晰原图 →</div>
+      <div class="svg-scroll">
+      <svg viewBox="0 0 720 205" width="720" height="205" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
         <rect x="2" y="2" width="716" height="201" rx="8" fill="#ffffff" stroke="#e5dfd2"/>
         <!-- Grid & Axes -->
         <line x1="56" y1="172" x2="690" y2="172" stroke="#4b5563" stroke-width="1.6"/>
@@ -765,6 +807,7 @@
         <path id="curve-i" d="M 56 172 C 130 172, 190 120, 260 52 C 320 22, 385 30, 440 86 C 485 126, 535 112, 585 70 C 625 48, 658 68, 685 78" fill="none" stroke="#92400e" stroke-width="3" style="display:none"/>
         <path id="curve-d" d="M 56 172 L 80 156 L 92 162 L 106 134 L 118 144 L 132 104 L 146 116 L 160 84 L 174 94 L 190 68 L 204 82 L 220 64 L 236 84 L 252 62 L 268 85 L 284 65 L 300 83 L 316 64 L 332 84 L 348 63 L 364 85 L 380 65 L 396 84 L 412 64 L 428 83 L 444 65 L 460 84 L 476 64 L 492 85 L 508 64 L 524 83 L 540 65 L 556 84 L 572 64 L 588 83 L 604 65 L 620 84 L 636 65 L 652 83 L 668 65 L 685 80" fill="none" stroke="#1d4ed8" stroke-width="2.4" style="display:none"/>
       </svg>
+      </div>
       <div class="seg-note" id="pidNote">
         <b>✅ 合理 PID 参数</b>：<b>P（比例）</b>负责快速拉近误差，<b>I（积分）</b>消除最后一点稳态偏差，<b>D（微分）</b>在冲向目标时提前施加阻尼“轻点刹车”，最终快速、平稳贴合目标值。
       </div>
@@ -772,7 +815,7 @@
 
     <h3>3. 飞机飞稳之后，怎么安排它干活？（任务规划 → 任务分配 → 动态应急）</h3>
     <ul>
-      <li><b>任务规划的三层次与 6 流程</b>：战略级（任务分解）→ 战役级（航迹规划）→ 战术级（动作与控制分配）；执行流程记住六步口诀<b>“先建模、后求解、再验证”</b>：需求分析 → 环境与威胁建模（地形、雷达探测、高炮、地空导弹、气象）→ 航迹规划 → 载荷分配 → 仿真验证 → 装订执行。它具备 <b>4 大特点</b>：<span class="kw">复杂性</span>（多因素耦合）、<span class="kw">自主性</span>、<span class="kw">实时性</span>、<span class="kw">协同性</span>。</li>
+      <li><b>任务规划的三层次、4 核心要求与 6 流程</b>：战略级（任务分解）→ 战役级（航迹规划）→ 战术级（动作与控制分配）；<b>4 项核心要求</b>：在<b>指定时间抵达指定位置</b>、完成任务指标、满足安全/空域/性能约束、能处理动态环境与突发事件；执行流程记住六步口诀<b>“先建模、后求解、再验证”</b>：需求分析 → 环境与威胁建模（地形、雷达探测、高炮、地空导弹、气象）→ 航迹规划 → 载荷分配 → 仿真验证 → 装订执行。它具备 <b>4 大特点</b>：<span class="kw">复杂性</span>（多因素耦合）、<span class="kw">自主性</span>、<span class="kw">实时性</span>、<span class="kw">协同性</span>。</li>
       <li><b>任务分配 3 情形 &amp; 3 方法</b>：三种情形为<span class="kw">单无人机多任务</span>、<span class="kw">多无人机多目标</span>、<span class="kw">动态目标分配</span>。怎么分活？① <b>集中式</b>（一个大脑掌握全局信息，用改进粒子群 PSO 求全局最优，但中心挂了或断网就瘫痪）；② <b>分布式</b>（靠<b>市场竞拍/拍卖合同网</b>机制各自报价抢单，<b>适合通信与计算受限场景</b>、鲁棒极强，代价是可能非全局最优）；③ <b>混合式</b>（中心定大盘，成员局部微调）。</li>
       <li><b>为什么必须有“在线重规划”与异常处置？</b>离线规划只看旧地图；天上可能突遇浓雾、新障碍、临时禁飞区或电量告急，地面站持续监测状态/偏离/电量/通信/环境/载荷，一旦异常立即在毫秒至秒级执行 <b>5 类应急动作</b>：<b>航线重规划、航点绕飞、任务重分配、降速/悬停/改高度、紧急返航/备降/安全迫降</b>。</li>
     </ul>
@@ -830,11 +873,13 @@
         <button class="seg-btn" data-alg="high">3. 过高 h&gt;h* / 加权ε&gt;1 (丢最优!)</button>
         <button class="seg-btn" data-alg="apf">4. 人工势场 (卡入局部极值)</button>
       </div>
-      <svg id="astarSvg" viewBox="0 0 720 225" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif"></svg>
+      <div class="svg-hint">← 手机端可左右滑动看清晰原图 →</div>
+      <div class="svg-scroll" id="astarHost"></div>
       <div class="seg-note" id="astarNote"></div>
     </div>
 
     <p>
+      <b>重要提醒（知识点 P21）</b>：当 h(n) 可采纳并满足一致性条件时 A* 可得最优路径，但 <b>A* 并不等于“永远最快”</b>，其效率取决于地图、开放表设计、启发函数与代价定义。<br>
       顺着这张图，剩下的 4 个衍生算法一句话就记住：
       <b>加权 A*（Weighted A*）</b>故意乘膨胀因子 <code>f=g+εh</code>（<code>ε=1</code> 即标准 A*；<code>ε&gt;1</code> 扩展更少更快，但可能牺牲最优性）；
       <b>ARA*</b>（任意时搜索）先用大 <code>ε</code> 快速吐出一条可行路，有剩时间再调小 <code>ε</code> 慢慢变优；
@@ -847,7 +892,9 @@
 
     <div class="figure">
       <div class="figure-head"><span class="figure-title">图 5 · 航路转弯平滑三种典型方式几何对比（PPT4 明确本节重点）</span></div>
-      <svg viewBox="0 0 760 198" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+      <div class="svg-hint">← 手机端可左右滑动看清晰原图 →</div>
+      <div class="svg-scroll">
+      <svg viewBox="0 0 760 198" width="760" height="198" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
         <rect x="2" y="2" width="756" height="194" rx="10" fill="#ffffff" stroke="#e5dfd2"/>
         <!-- 1. 压点平滑 -->
         <rect x="14" y="14" width="234" height="170" rx="8" fill="#f8f6f0" stroke="#e5dfd2"/>
@@ -856,8 +903,8 @@
         <path d="M 36 125 L 130 68 C 155 54, 178 68, 172 90 L 224 118" fill="none" stroke="#1d4ed8" stroke-width="3"/>
         <circle cx="130" cy="68" r="5" fill="#b91c1c"/>
         <text x="122" y="59" font-size="11.5" font-weight="700" fill="#b91c1c">航点P(经过)</text>
-        <text x="26" y="154" font-size="11.5" fill="#374151">• 航迹<b>直接压过航点 P</b> 再转弯</text>
-        <text x="26" y="172" font-size="11.5" fill="#374151">• <b>无需指定切入角</b>，易控最常用</text>
+        <text x="26" y="154" font-size="11.5" fill="#374151">• 航迹<tspan font-weight="700">直接压过航点 P</tspan> 再转弯</text>
+        <text x="26" y="172" font-size="11.5" fill="#374151">• <tspan font-weight="700">无需指定切入角</tspan>，易控最常用</text>
 
         <!-- 2. 向点平滑 -->
         <rect x="263" y="14" width="234" height="170" rx="8" fill="#f8f6f0" stroke="#e5dfd2"/>
@@ -866,8 +913,8 @@
         <path d="M 285 125 L 330 98 Q 355 62 380 68 L 475 118" fill="none" stroke="#92400e" stroke-width="3"/>
         <circle cx="380" cy="68" r="5" fill="#b91c1c"/>
         <text x="384" y="60" font-size="11.5" font-weight="700" fill="#b91c1c">航点P(圆弧末端)</text>
-        <text x="275" y="154" font-size="11.5" fill="#374151">• <b>必须指定到达 P 的切入角</b></text>
-        <text x="275" y="172" font-size="11.5" fill="#374151">• 航点 P 位于<b>转弯圆弧最末端</b></text>
+        <text x="275" y="154" font-size="11.5" fill="#374151">• <tspan font-weight="700">必须指定到达 P 的切入角</tspan></text>
+        <text x="275" y="172" font-size="11.5" fill="#374151">• 航点 P 位于<tspan font-weight="700">转弯圆弧最末端</tspan></text>
 
         <!-- 3. 绕点平滑 -->
         <rect x="512" y="14" width="234" height="170" rx="8" fill="#f8f6f0" stroke="#e5dfd2"/>
@@ -877,13 +924,14 @@
         <path d="M 534 125 L 605 95 A 24 24 0 1 1 651 95 L 722 125" fill="none" stroke="#166534" stroke-width="3"/>
         <circle cx="628" cy="88" r="5" fill="#b91c1c"/>
         <text x="628" y="124" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">航点P(圆心,不经过)</text>
-        <text x="524" y="154" font-size="11.5" fill="#374151">• <b>不经过原航点</b>，P 为转弯圆心</text>
-        <text x="524" y="172" font-size="11.5" fill="#374151">• 适合<b>盘旋侦察</b>或快速掉头</text>
+        <text x="524" y="154" font-size="11.5" fill="#374151">• <tspan font-weight="700">不经过原航点</tspan>，P 为转弯圆心</text>
+        <text x="524" y="172" font-size="11.5" fill="#374151">• 适合<tspan font-weight="700">盘旋侦察</tspan>或快速掉头</text>
       </svg>
+      </div>
     </div>
 
     <p>
-      平滑完成后做<b>航路评价</b>：核心看碰撞风险、被探测/击毁风险（构成<b>生存概率 Ps</b>，由撞地概率 Pci、被探测概率 Pdi、被击毁概率 Pki 决定）、航路总长/耗时/能耗、机动性与通信备降。牢记一句话：<b><span class="kw">任务完成概率</span>是在保证生存前提下完成指定任务的概率，它是生存概率的条件概率</b>（先活下来，才能干完活！）。
+      实际平滑还须兼顾<b>速度连续性、转弯半径和加速度约束</b>。平滑完成后做<b>航路评价（7 指标）</b>：航路总长度与飞行时间、碰撞风险、被探测/威胁区域影响（构成<b>生存概率 Ps</b>，由撞地概率 Pci、被探测概率 Pdi、被击毁概率 Pki 决定）、能量消耗、航路机动性、任务完成概率、以及<b>通信覆盖和应急备降能力</b>。牢记一句话：<b><span class="kw">任务完成概率</span>是在保证生存前提下完成指定任务的概率，它是生存概率的条件概率</b>（先活下来，才能干完活！）。
     </p>
 
     <div class="act-foot">
@@ -902,19 +950,19 @@
 
     <h3>1. 用“行业痛点 → 技术组合”秒记六大场景</h3>
     <ul>
-      <li><b>智慧农业（5 大应用）</b>：<b>植保喷施</b>（药箱喷嘴流量控制 + RTK + 仿地雷达；注意效率随机型条件变化，<b>无统一固定亩数</b>）、<b>作物监测</b>（多/高光谱计算 <b>NDVI</b> 识别长势病虫害）、<b>土地测绘</b>（相机 + RTK 出正射影像）、<b>授粉</b>（撒播气流控制）、<b>畜牧监测</b>（可见光/红外+AI 计数找群）。</li>
+      <li><b>智慧农业（5 大应用 + 7 关键指标）</b>：<b>植保喷施</b>（药箱喷嘴流量控制 + RTK + 仿地雷达）、<b>作物监测</b>（多/高光谱计算 <b>NDVI</b> 识别长势病虫害）、<b>土地测绘</b>（相机 + RTK 出正射影像）、<b>授粉</b>（撒播气流控制）、<b>畜牧监测</b>（可见光/红外+AI 计数找群）。关键指标：<b>亩时效率、喷施均匀性、药液利用率、续航、补给周期、悬停稳定性和自主路径能力</b>（效率随机型条件变化，<b>无统一固定亩数</b>）。</li>
       <li><b>智慧林业（5 大应用）</b>：病虫害疫木识别、<b>森林防火</b>（<span class="kw">红外热成像</span>穿透烟雾锁定高温点与隐蔽火情）、吊桶取水洒水、野生动植物监测、枯倒木检测与林冠三维建模。</li>
-      <li><b>低空物流（三级网络）</b>：<span class="kw">干线（跨省）—支线（跨市，固定翼/复合翼）—末端（城市/县域/园区，多旋翼+机巢换电）</span>；配高能量密度电池、自主避障、数字空管、货箱识别装卸与失联返航。</li>
-      <li><b>电力巡检与安防</b>：高压线发热缺陷靠<b>红外热成像</b>、树障测距靠 <b>LiDAR 三维点云</b>、高清排查靠可见光 + RTK + <b>AI 自动缺陷识别</b>（绝不只靠人工肉眼！）。</li>
-      <li><b>应急救援、消防防灾、文旅表演与边境巡逻</b>：山区地震救援靠垂起+抗风+红外搜人+高空<b>通信中继</b>+三维建图+SAR穿云雨；消防防灾预警火线、测隐蔽火源、评估坍塌；文旅表演须同时关注体验、安全、噪声、隐私、空域、观众隔离、天气和应急撤离；边境巡逻兼顾隐蔽、能源、通信、切入方向与失联安全行为。</li>
+      <li><b>低空物流（三级网络 + 目标货物）</b>：<span class="kw">干线（跨省）—支线（跨市，固定翼/复合翼）—末端（城市/县域/园区，多旋翼+机巢换电）</span>；目标货物覆盖<b>急救物资、药品冷链、快递、生鲜、生产零件和偏远地区民生物资</b>；配高能量密度电池、自主避障、数字空管、货箱识别装卸与失联返航。</li>
+      <li><b>电力巡检与安防（4 任务 + 6 技术组合）</b>：涵盖电力/风电、高速桥梁铁路、化工厂危险环境监测与边境海岸线安防；技术组合：高清可见光/变焦/<b>倾斜摄影</b>、<b>红外热成像</b>（测温差发热缺陷）、<b>LiDAR 三维点云</b>、高光谱/气体传感、RTK+图像配准+<b>AI 自动缺陷识别</b>及自动报表告警闭环。</li>
+      <li><b>应急救援、消防防灾、文旅表演与边境巡逻</b>：应急救援承担态势获取、热源定位、<b>通信中继</b>、物资投送、<b>水面/山区/岛礁</b>难达运输与电网道路灾后评估；消防防灾面向森林、<b>老旧小区</b>、古城区和山区（早期火情预警、火线蔓延、隐蔽火源/短路风险、灭火投放、坍塌灾后评估）；文旅与城市服务含景区游览、<b>热气球/滑翔伞/直升机/载人 eVTOL</b>、灯光表演、空中宣传与河道施工监测（须同时关注体验、安全、噪声、隐私、空域、观众隔离、天气和应急撤离）；边境巡逻兼顾隐蔽、能源、通信、切入方向与失联安全行为。</li>
     </ul>
 
     <h3>2. 产业链一条流水线 + 痛点、趋势与 5 大技术方向</h3>
     <p>
-      把造一架飞机到上线运营按时间排成一条流水线：<b>上游（原材料与核心部件）</b>：碳纤维/复合材料、电池、电机、芯片、传感器/陀螺仪/云台、飞控/AI算法、CAx/EDA 工具 → <b>中游（整机制造与集成）</b>：<span class="kw">主机厂</span>（无人机/eVTOL/直升机）、推进/飞控/地面站、<b>系统集成</b>、试验试飞与适航 → <b>下游（基建与运营赚钱）</b>：<span class="kw">低空交管服务</span>、起降充换电设施、数据监管、飞培维修及各行业运营。
+      把造一架飞机到上线运营按时间排成一条流水线：<b>上游（原材料与核心部件）</b>：碳纤维/复合材料、电池、电机、芯片、传感器/陀螺仪/云台、飞控/AI算法、CAx/EDA/<b>PLM</b> 设计研发工具 → <b>中游（整机制造与集成）</b>：<span class="kw">主机厂</span>（无人机/eVTOL/直升机）、推进/飞控/地面站、<b>系统集成</b>、试验试飞与适航 → <b>下游（基建与运营赚钱）</b>：<span class="kw">低空交管服务</span>、起降充换电设施、数据监管、飞培维修及各行业运营。
     </p>
     <p>
-      当前面临 <b>4 大痛点</b>（法规标准不健全、核心技术待突破、商业模式不成熟、空域管理精细化不足/“看不见管不住”）；宏观呈现 <b>4 大趋势</b>（矢量推进型 eVTOL 成主流、电池与氢能突破、低空交通数字化网联化智能化、载人客运逐步落地）；落实到工程就是第 5 章末的 <b>5 大技术方向</b>：<b>自主控制与智能化、机载设备小型化轻量化、多传感器融合、新型能源与分布式推进、低成本高可靠可维护硬件系统</b>。
+      当前面临的核心挑战与制约：法规标准和空域管理精细化不足（“看不见管不住”）、核心技术待突破（电池续航载荷与<b>极端环境可靠性</b>、视距外通信抗干扰）、商业模式与基础设施成本高、适航责任体系与<b>人员培训/维修保障/应急处置体系</b>仍需加强。宏观趋势为：矢量推进型 eVTOL 成主流、电池与氢能突破、低空交通数字化网联化智能化、载人客运逐步落地；工程 <b>5 大技术方向</b>：<b>自主控制与智能化、机载设备小型化轻量化、多传感器融合、新型能源与分布式推进、低成本高可靠可维护硬件系统</b>。
     </p>
 
     <h3>3. 低空防控：为什么“低慢小”难抓？AOA 和 TDOA 一图永不混！</h3>
@@ -924,7 +972,9 @@
 
     <div class="figure">
       <div class="figure-head"><span class="figure-title">图 6 · 低空防控探测（AOA vs TDOA 几何原理）与软硬反制全览</span></div>
-      <svg viewBox="0 0 760 225" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+      <div class="svg-hint">← 手机端可左右滑动看清晰原图 →</div>
+      <div class="svg-scroll">
+      <svg viewBox="0 0 760 225" width="760" height="225" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
         <rect x="2" y="2" width="756" height="221" rx="10" fill="#ffffff" stroke="#e5dfd2"/>
         <!-- Left: AOA -->
         <rect x="14" y="14" width="234" height="145" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
@@ -969,11 +1019,12 @@
         <rect x="14" y="169" width="732" height="42" rx="7" fill="#fef2f2" stroke="#fecaca"/>
         <text x="26" y="195" font-size="12.5" fill="#1f2328">
           <tspan font-weight="700" fill="#b91c1c">反制三板斧：</tspan>
-          ① <b>无线电压制</b>（阻断遥控/导航链路） ·
-          ② <b>导航诱骗</b>（发微功率伪造信号诱导偏航/迫降） ·
-          ③ <b>物理捕捉/硬杀伤</b>（网枪、拦截机、激光）
+          ① <tspan font-weight="700">无线电压制</tspan>（阻断链路） ·
+          ② <tspan font-weight="700">导航诱骗</tspan>（伪造信号诱偏航） ·
+          ③ <tspan font-weight="700">物理捕捉/硬杀伤</tspan>（网枪、拦截机、激光）
         </text>
       </svg>
+      </div>
     </div>
 
     <div class="act-foot">
@@ -996,6 +1047,11 @@
           <tr><td><b>物理/工程数</b></td><td>标准气压面 <span class="num">1013.25 hPa</span>；低慢小 RCS <span class="num">0.01–0.1 m²</span>、高 50–500m、速 5–30m/s；电动 LiPo ~<span class="num">250 Wh/kg</span>(25–40min) vs 油动 ~<span class="num">13000 Wh/kg</span>；避障毫米波 <span class="num">77 GHz</span>；航路最大转弯角通常 <span class="num">φ &lt; 90°</span>；A* 启发边界 <span class="num">0 &lt; h(n) ≤ h*(n)</span>；燃料余量 <span class="num">Fp1·t1 + Fp2·t2 ≤ Fmax &lt; F0</span>。</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="box box-chain" style="margin-top:14px;">
+      <span class="box-title">🧩 考场综合答题总心法：「六问法」万能框架（知识点 P31 原文）</span>
+      遇到任何综合简答或分析题，脑子里按这 6 问扫一遍，绝对漏不掉采分点：<br>
+      ① <b>是什么</b>（定义与边界）→ ② <b>由什么组成</b>（系统/模块/环节）→ ③ <b>怎么工作</b>（原理/流程/算法）→ ④ <b>有什么特点</b>（优点/局限/适用条件）→ ⑤ <b>用在哪里</b>（农业/物流/应急/巡检等场景）→ ⑥ <b>受什么约束</b>（法规/空域/性能/安全/成本/环境）。
     </div>
     <div class="act-foot">
       <span class="act-foot-text">现在带着这套完整逻辑回背诵台刷题，你会发现每一题都变得透明！</span>
@@ -1161,13 +1217,13 @@ const ASTAR_MODES = {
 
 function renderAstarGrid(modeKey) {
   const m = ASTAR_MODES[modeKey];
-  const svg = document.getElementById('astarSvg');
+  const host = document.getElementById('astarHost');
   const cols = 8, rows = 5, cw = 52, ch = 36, ox = 22, oy = 22;
   const walls = new Set(['4,1','4,2','4,3','3,3','2,4']);
   const visitedSet = new Set(m.visited.map(p => p.join(',')));
   const start = [1,2], goal = [6,2];
 
-  let out = `<rect x="2" y="2" width="716" height="221" rx="8" fill="#ffffff" stroke="#e5dfd2"/>`;
+  let out = `<svg viewBox="0 0 720 225" width="720" height="225" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif"><rect x="2" y="2" width="716" height="221" rx="8" fill="#ffffff" stroke="#e5dfd2"/>`;
   // Draw Grid
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
@@ -1214,7 +1270,8 @@ function renderAstarGrid(modeKey) {
   out += `<text x="${lx+14}" y="148" font-size="12" font-weight="700" fill="#1d4ed8">扩展格数：${m.visited.length} 格</text>`;
   out += `<text x="${lx+14}" y="170" font-size="12" font-weight="700" fill="${modeKey==='high'||modeKey==='apf'?'#b91c1c':'#166534'}">${modeKey==='dijk'?'结果：全局最优，但盲搜慢':modeKey==='astar'?'结果：全局最优且极快！':modeKey==='high'?'结果：快，但丢掉绿虚线最优解!':'结果：引力=斥力，陷入局部极值!'}</text>`;
 
-  svg.innerHTML = out;
+  out += `</svg>`;
+  host.innerHTML = out;
   document.getElementById('astarNote').innerHTML = m.note;
 }
 
