@@ -130,6 +130,84 @@
   .read-progress { height: 2.5px; background: transparent; width: 100%; }
   .read-progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.1s linear; }
 
+  /* ==================== TRUE FULL-SCREEN ZEN READING MODE ==================== */
+  body.zen-mode .reader-bar { display: none !important; }
+  body.zen-mode .book {
+    max-width: 860px;
+    padding: calc(18px + var(--safe-top)) 18px calc(86px + var(--safe-bottom));
+  }
+  body.zen-mode .act { scroll-margin-top: 18px; }
+  .zen-progress {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 90;
+    background: transparent;
+  }
+  body.zen-mode .zen-progress { display: block; }
+  .zen-progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.1s linear; }
+
+  .zen-dock {
+    display: none;
+    position: fixed;
+    right: 14px;
+    bottom: calc(14px + var(--safe-bottom));
+    z-index: 95;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 6px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    align-items: center;
+    gap: 4px;
+  }
+  body.zen-mode .zen-dock { display: inline-flex; }
+  .zen-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 10px;
+    min-height: 36px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .zen-btn:active { background: var(--sub); }
+  .zen-btn.exit { background: var(--ink); color: #fff; padding: 6px 13px; }
+
+  .zen-toc-pop {
+    display: none;
+    position: fixed;
+    right: 14px;
+    bottom: calc(64px + var(--safe-bottom));
+    z-index: 96;
+    background: var(--page);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    min-width: 196px;
+    flex-direction: column;
+    gap: 4px;
+  }
+  body.zen-mode .zen-toc-pop.open { display: flex; }
+  .zen-toc-pop a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 13.5px;
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+  .zen-toc-pop a:active, .zen-toc-pop a:hover { background: var(--sub); }
+
   /* Main Reading Column */
   .book {
     max-width: 820px;
@@ -309,7 +387,7 @@
     .figure { padding: 11px 10px; }
   }
   @media print {
-    .reader-bar, .act-foot, .seg-group { display: none !important; }
+    .reader-bar, .act-foot, .seg-group, .zen-dock, .zen-progress, .zen-toc-pop { display: none !important; }
     body { background: #fff; font-size: 13px; }
     .preface, .act { box-shadow: none; border: none; padding: 8px 0; }
   }
@@ -323,7 +401,7 @@
       <div class="bar-title">📖 低空导论 · 全知识点逻辑精讲</div>
       <div class="bar-actions">
         <a class="nav-link" href="index.html">← 背诵台</a>
-        <a class="nav-link primary" href="index.html#focus=sa">🎯 去抽背</a>
+        <button class="btn primary" id="enterZenBtn">⛶ 专注阅读</button>
       </div>
     </div>
     <nav class="toc-strip" id="tocStrip">
@@ -930,6 +1008,24 @@
 
 </main>
 
+<!-- Full-Screen Zen Reading Chrome -->
+<div class="zen-progress"><div class="zen-progress-fill" id="zenProg"></div></div>
+<div class="zen-toc-pop" id="zenTocPop">
+  <a href="#act0">🗺 全景地图</a>
+  <a href="#act1">第一幕 · 空域法规与数字</a>
+  <a href="#act2">第二幕 · 机型能源与系统</a>
+  <a href="#act3">第三幕 · 飞控PID与任务</a>
+  <a href="#act4">第四幕 · 编队与航路算法</a>
+  <a href="#act5">第五幕 · 场景产业与防控</a>
+  <a href="#act6">🔢 全书数字总串讲</a>
+</div>
+<div class="zen-dock" id="zenDock">
+  <button class="zen-btn" id="zenFontDown" title="缩小字号">A-</button>
+  <button class="zen-btn" id="zenFontUp" title="放大字号">A+</button>
+  <button class="zen-btn" id="zenTocBtn">☰ 目录</button>
+  <button class="zen-btn exit" id="exitZenBtn">✕ 退出全屏</button>
+</div>
+
 <script>
 // 1. Reading progress bar & active TOC highlight
 window.addEventListener('scroll', () => {
@@ -937,6 +1033,7 @@ window.addEventListener('scroll', () => {
   const max = doc.scrollHeight - doc.clientHeight;
   const pct = max > 0 ? Math.min(100, Math.round(window.scrollY / max * 100)) : 0;
   document.getElementById('readProg').style.width = pct + '%';
+  document.getElementById('zenProg').style.width = pct + '%';
 
   const sections = ['act0','act1','act2','act3','act4','act5','act6'];
   let cur = 'act0';
@@ -948,6 +1045,72 @@ window.addEventListener('scroll', () => {
     a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
   });
 }, { passive: true });
+
+// 1.5 True Full-Screen Zen Reading Mode + Persistent Font Size
+const FONT_SIZES = [14.5, 16, 17.5, 19, 20.5];
+let fontIdx = 1;
+try {
+  const savedIdx = parseInt(localStorage.getItem('low_alt_font_idx'), 10);
+  if (!isNaN(savedIdx) && savedIdx >= 0 && savedIdx < FONT_SIZES.length) fontIdx = savedIdx;
+} catch (e) {}
+function applyFontSize() {
+  document.body.style.fontSize = FONT_SIZES[fontIdx] + 'px';
+  try { localStorage.setItem('low_alt_font_idx', String(fontIdx)); } catch (e) {}
+}
+applyFontSize();
+
+let zenActive = false;
+let enteredNativeFs = false;
+function enterZen() {
+  zenActive = true;
+  document.body.classList.add('zen-mode');
+  document.getElementById('zenTocPop').classList.remove('open');
+  try {
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req) {
+      const p = req.call(el);
+      if (p && p.catch) p.catch(() => {});
+    }
+  } catch (e) {}
+}
+function exitZen() {
+  zenActive = false;
+  enteredNativeFs = false;
+  document.body.classList.remove('zen-mode');
+  document.getElementById('zenTocPop').classList.remove('open');
+  try {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      const p = document.exitFullscreen();
+      if (p && p.catch) p.catch(() => {});
+    } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    }
+  } catch (e) {}
+}
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement) {
+    enteredNativeFs = true;
+  } else if (zenActive && enteredNativeFs) {
+    zenActive = false;
+    enteredNativeFs = false;
+    document.body.classList.remove('zen-mode');
+    document.getElementById('zenTocPop').classList.remove('open');
+  }
+});
+document.getElementById('enterZenBtn').addEventListener('click', enterZen);
+document.getElementById('exitZenBtn').addEventListener('click', exitZen);
+document.getElementById('zenFontDown').addEventListener('click', () => { if (fontIdx > 0) { fontIdx--; applyFontSize(); } });
+document.getElementById('zenFontUp').addEventListener('click', () => { if (fontIdx < FONT_SIZES.length - 1) { fontIdx++; applyFontSize(); } });
+document.getElementById('zenTocBtn').addEventListener('click', () => {
+  document.getElementById('zenTocPop').classList.toggle('open');
+});
+document.querySelectorAll('#zenTocPop a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('zenTocPop').classList.remove('open'));
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && zenActive) exitZen();
+});
 
 // 2. Interactive Figure 3: PID Curve Comparison
 const PID_NOTES = {

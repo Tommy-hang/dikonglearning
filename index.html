@@ -647,13 +647,97 @@
   }
 
   @media print {
-    .topbar, .bottom-nav, .filter-bar, .sa-footer, .focus-view, .no-print { display: none !important; }
+    .topbar, .bottom-nav, .filter-bar, .sa-footer, .focus-view, .no-print, .zen-dock, .zen-progress, .zen-tab-pop { display: none !important; }
     body { background: #fff; font-size: 12.5px; }
     body.cloze-on .cloze { background: transparent !important; color: #000 !important; border-bottom: 1px solid #888; }
     .panel { display: block !important; page-break-after: always; }
     .sa-full-body { display: block !important; }
     .card, .sa-card, .q-card { box-shadow: none; break-inside: avoid; }
   }
+
+  /* ==================== TRUE FULL-SCREEN ZEN READING MODE (INDEX) ==================== */
+  body.zen-mode .topbar,
+  body.zen-mode .bottom-nav,
+  body.zen-mode .card-tip,
+  body.zen-mode .filter-bar { display: none !important; }
+  body.zen-mode .container {
+    max-width: 880px;
+    padding: calc(16px + var(--safe-top)) 16px calc(86px + var(--safe-bottom));
+  }
+  .zen-progress {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 90;
+    background: transparent;
+  }
+  body.zen-mode .zen-progress { display: block; }
+  .zen-progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.1s linear; }
+
+  .zen-dock {
+    display: none;
+    position: fixed;
+    right: 14px;
+    bottom: calc(14px + var(--safe-bottom));
+    z-index: 95;
+    background: rgba(255, 255, 255, 0.93);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 6px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    align-items: center;
+    gap: 3px;
+  }
+  body.zen-mode .zen-dock { display: inline-flex; }
+  .zen-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 9px;
+    min-height: 36px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .zen-btn:active { background: var(--surface-sub); }
+  .zen-btn.on { background: var(--accent-bg); color: var(--accent); }
+  .zen-btn.exit { background: var(--ink); color: #fff; padding: 6px 12px; }
+
+  .zen-tab-pop {
+    display: none;
+    position: fixed;
+    right: 14px;
+    bottom: calc(64px + var(--safe-bottom));
+    z-index: 96;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    min-width: 170px;
+    flex-direction: column;
+    gap: 4px;
+  }
+  body.zen-mode .zen-tab-pop.open { display: flex; }
+  .zen-tab-pop button {
+    border: none;
+    background: transparent;
+    text-align: left;
+    color: var(--ink);
+    font-size: 13.5px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .zen-tab-pop button:active, .zen-tab-pop button:hover { background: var(--surface-sub); }
 </style>
 </head>
 <body>
@@ -667,8 +751,8 @@
       </div>
       <div class="top-actions">
         <a class="btn btn-sm" href="guide.html" style="text-decoration:none;" title="打开全知识点逻辑串联精讲书">📖 精讲</a>
-        <button class="btn btn-sm" id="clozeToggleBtn" title="浏览页一键挖空关键词（不影响专注模式）">👁 挖空：关</button>
-        <button class="btn btn-sm btn-primary" id="globalFocusBtn">🎯 专注</button>
+        <button class="btn btn-sm" id="clozeToggleBtn" title="浏览页一键挖空关键词">👁 挖空：关</button>
+        <button class="btn btn-sm btn-primary" id="enterZenBtn" title="进入全屏无干扰专注阅读模式">⛶ 专注阅读</button>
         <button class="btn btn-sm btn-print" onclick="window.print()">🖨 打印</button>
       </div>
     </div>
@@ -702,7 +786,7 @@
       <strong>🏆 满分全覆盖版说明（无需再翻原 PDF，单页闭环）：</strong><br>
       • <b>100% 知识覆盖</b>：完整收录全部往年真题纠偏、《低空技术知识点》31页无遗漏细节、4套课程 PPT 核心重点与 2026 新政。<br>
       • <b>5 套独立试卷（206 题）</b>：往年真题纠偏(66题) + <b>全覆盖仿真模考 A / B / C 卷(各35题)</b> + <b>🔥 地狱级压轴挑战卷(35题)</b>，支持实时百分制估分与跨卷自动错题本。<br>
-      • <b>沉浸背诵</b>：直接点右上角 <b>「🎯 专注背诵」</b>，内置 <b>124 张专注抽背卡</b>（32简答 + 30硬核速背 + 54填空 + 8分析），平板/手机左右滑屏、底部大按钮打分，与浏览页完全互不冲突。
+      • <b>全屏专注阅读</b>：点右上角 <b>「⛶ 专注阅读」</b> 隐藏顶栏、底栏与筛选杂项，全屏纯纸感沉浸背诵（支持 <b>A-/A+</b> 字号调节与一键挖空）；如需单卡自测，各板块均保留 <b>「🃏 抽背卡」</b> 工具（124张卡）。
     </div>
 
     <div class="section-title">
@@ -747,7 +831,7 @@
 
     <div class="section-title">
       <span>📌 一页纸高频数字与红线速查</span>
-      <button class="btn btn-sm" onclick="openFocus('facts')">🎯 专注抽背 30 张硬核卡</button>
+      <button class="btn btn-sm" onclick="openFocus('facts')">🃏 抽背 30 张硬核卡</button>
     </div>
     <div class="card">
       <div class="table-wrap">
@@ -1064,7 +1148,7 @@
         <strong>📝 满分全覆盖简答题库（32 题，零死角）</strong>
         <div style="font-size:13.5px;color:var(--ink-2);margin-top:2px;">已补全地面站6组成、任务规划4特点、动力冗余、编队3分类、A*边界与航路8约束。</div>
       </div>
-      <button class="btn btn-primary" onclick="openFocus('sa')">🎯 专注抽背简答题</button>
+      <button class="btn btn-primary" onclick="openFocus('sa')">🃏 单卡抽背简答题</button>
     </div>
 
     <div class="filter-bar">
@@ -1093,7 +1177,7 @@
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
         <strong>🧩 闭卷分析题「4 步万能踩分框架」</strong>
-        <button class="btn btn-sm btn-primary" onclick="openFocus('analysis')">🎯 专注练这 8 道分析题</button>
+        <button class="btn btn-sm btn-primary" onclick="openFocus('analysis')">🃏 抽背这 8 道分析题</button>
       </div>
       <p style="margin:6px 0 8px;font-size:14px;color:var(--ink-2);">
         考场遇任何陌生场景分析题，直接按下面 4 步分点展开，逻辑严密且采分点全覆盖：
@@ -1147,7 +1231,7 @@
           <button class="btn btn-sm" data-type="fill">填空</button>
         </div>
         <div style="display:flex;gap:6px;">
-          <button class="btn btn-sm" onclick="openFocus('fill')">🎯 专注背填空</button>
+          <button class="btn btn-sm" onclick="openFocus('fill')">🃏 抽背填空卡</button>
           <button class="btn btn-sm" id="resetPaperBtn">↺ 重刷本卷</button>
         </div>
       </div>
@@ -1159,11 +1243,28 @@
 
 </main>
 
-<!-- ==================== DEDICATED FULL-SCREEN FOCUS MODE ==================== -->
+<!-- True Full-Screen Zen Reading Chrome -->
+<div class="zen-progress"><div class="zen-progress-fill" id="zenProg"></div></div>
+<div class="zen-tab-pop" id="zenTabPop">
+  <button data-ztab="overview">📌 ① 排雷速查</button>
+  <button data-ztab="concepts">📚 ② 满分图谱</button>
+  <button data-ztab="short">📝 ③ 简答攻坚</button>
+  <button data-ztab="analysis">🧩 ④ 分析压轴</button>
+  <button data-ztab="quiz">✍️ ⑤ 真题模考</button>
+</div>
+<div class="zen-dock" id="zenDock">
+  <button class="zen-btn" id="zenClozeBtn">👁 挖空</button>
+  <button class="zen-btn" id="zenFontDown" title="缩小字号">A-</button>
+  <button class="zen-btn" id="zenFontUp" title="放大字号">A+</button>
+  <button class="zen-btn" id="zenTabBtn">☰ 切页</button>
+  <button class="zen-btn exit" id="exitZenBtn">✕ 退出全屏</button>
+</div>
+
+<!-- ==================== FLASHCARD DRILL MODE (124 CARDS) ==================== -->
 <div class="focus-view" id="focusView" aria-hidden="true">
   <div class="focus-header">
     <div class="focus-header-row">
-      <button class="btn btn-sm" id="focusExitBtn">← 退出专注</button>
+      <button class="btn btn-sm" id="focusExitBtn">← 退出抽背卡</button>
       <div style="font-size:14px;font-weight:700;color:var(--ink);" id="focusCounter">1 / 32</div>
       <div style="display:flex;gap:6px;">
         <button class="btn btn-sm" id="focusWeakToggle">仅未掌握</button>
@@ -1964,6 +2065,11 @@ function applyCloze() {
   document.body.classList.toggle('cloze-on', !!state.cloze);
   clozeBtn.classList.toggle('active', !!state.cloze);
   clozeBtn.textContent = state.cloze ? '🙈 挖空：开' : '👁 挖空：关';
+  const zc = document.getElementById('zenClozeBtn');
+  if (zc) {
+    zc.classList.toggle('on', !!state.cloze);
+    zc.textContent = state.cloze ? '🙈 挖空开' : '👁 挖空';
+  }
   document.querySelectorAll('.cloze.revealed').forEach(el => el.classList.remove('revealed'));
 }
 clozeBtn.addEventListener('click', () => {
@@ -2499,6 +2605,7 @@ function renderFocusView() {
 }
 
 window.openFocus = function(deck = 'sa') {
+  if (zenActive) exitZen();
   focusDeck = deck;
   savedScrollY = window.scrollY;
   focusOpen = true;
@@ -2549,7 +2656,86 @@ window.toggleFocusWeak = function() {
   renderFocusView();
 };
 
-document.getElementById('globalFocusBtn').addEventListener('click', () => openFocus('sa'));
+// ===================== TRUE FULL-SCREEN ZEN READING MODE =====================
+const FONT_SIZES = [14.5, 15.5, 17, 18.5, 20];
+let fontIdx = 1;
+try {
+  const savedIdx = parseInt(localStorage.getItem('low_alt_font_idx'), 10);
+  if (!isNaN(savedIdx) && savedIdx >= 0 && savedIdx < FONT_SIZES.length) fontIdx = savedIdx;
+} catch (e) {}
+function applyFontSize() {
+  document.body.style.fontSize = FONT_SIZES[fontIdx] + 'px';
+  try { localStorage.setItem('low_alt_font_idx', String(fontIdx)); } catch (e) {}
+}
+applyFontSize();
+
+let zenActive = false;
+let enteredNativeFs = false;
+function enterZen() {
+  if (focusOpen) closeFocus();
+  zenActive = true;
+  document.body.classList.add('zen-mode');
+  document.getElementById('zenTabPop').classList.remove('open');
+  try {
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req) {
+      const p = req.call(el);
+      if (p && p.catch) p.catch(() => {});
+    }
+  } catch (e) {}
+}
+function exitZen() {
+  zenActive = false;
+  enteredNativeFs = false;
+  document.body.classList.remove('zen-mode');
+  document.getElementById('zenTabPop').classList.remove('open');
+  try {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      const p = document.exitFullscreen();
+      if (p && p.catch) p.catch(() => {});
+    } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    }
+  } catch (e) {}
+}
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement) {
+    enteredNativeFs = true;
+  } else if (zenActive && enteredNativeFs) {
+    zenActive = false;
+    enteredNativeFs = false;
+    document.body.classList.remove('zen-mode');
+    document.getElementById('zenTabPop').classList.remove('open');
+  }
+});
+window.addEventListener('scroll', () => {
+  if (!zenActive) return;
+  const doc = document.documentElement;
+  const max = doc.scrollHeight - doc.clientHeight;
+  const pct = max > 0 ? Math.min(100, Math.round(window.scrollY / max * 100)) : 0;
+  document.getElementById('zenProg').style.width = pct + '%';
+}, { passive: true });
+
+document.getElementById('enterZenBtn').addEventListener('click', enterZen);
+document.getElementById('exitZenBtn').addEventListener('click', exitZen);
+document.getElementById('zenClozeBtn').addEventListener('click', () => {
+  state.cloze = !state.cloze;
+  applyCloze();
+  saveState();
+});
+document.getElementById('zenFontDown').addEventListener('click', () => { if (fontIdx > 0) { fontIdx--; applyFontSize(); } });
+document.getElementById('zenFontUp').addEventListener('click', () => { if (fontIdx < FONT_SIZES.length - 1) { fontIdx++; applyFontSize(); } });
+document.getElementById('zenTabBtn').addEventListener('click', () => {
+  document.getElementById('zenTabPop').classList.toggle('open');
+});
+document.querySelectorAll('#zenTabPop button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    switchTab(btn.dataset.ztab);
+    document.getElementById('zenTabPop').classList.remove('open');
+  });
+});
+
 document.getElementById('focusExitBtn').addEventListener('click', closeFocus);
 document.getElementById('focusWeakToggle').addEventListener('click', toggleFocusWeak);
 document.getElementById('focusShuffleBtn').addEventListener('click', () => {
@@ -2594,6 +2780,7 @@ document.addEventListener('keydown', (e) => {
     else if (focusRevealed && e.key === '3') focusGrade('green');
     return;
   }
+  if (e.key === 'Escape' && zenActive) { exitZen(); return; }
   if (e.key === 'c' || e.key === 'C') {
     state.cloze = !state.cloze;
     applyCloze();
