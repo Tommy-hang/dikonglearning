@@ -39,7 +39,8 @@
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
     font-size: 16px;
-    line-height: 1.85;
+    line-height: 1.92;
+    letter-spacing: 0.012em;
     -webkit-font-smoothing: antialiased;
     -webkit-text-size-adjust: 100%;
   }
@@ -215,7 +216,7 @@
   .book {
     max-width: 820px;
     margin: 0 auto;
-    padding: 22px 16px calc(72px + var(--safe-bottom));
+    padding: 26px 18px calc(76px + var(--safe-bottom));
   }
 
   /* Hero Preface */
@@ -223,25 +224,25 @@
     background: var(--page);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 22px 24px;
-    margin-bottom: 24px;
+    padding: 26px 30px;
+    margin-bottom: 28px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.03);
   }
   .preface h1 {
-    margin: 0 0 8px;
+    margin: 0 0 12px;
     font-size: 22px;
-    line-height: 1.35;
+    line-height: 1.4;
     letter-spacing: -0.01em;
   }
-  .preface p { margin: 8px 0; color: var(--ink-2); font-size: 15px; }
+  .preface p { margin: 10px 0 14px; color: var(--ink-2); font-size: 15.5px; line-height: 1.9; }
 
   /* Act Section (Paper Chapter Sheet) */
   .act {
     background: var(--page);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 24px 26px;
-    margin-bottom: 24px;
+    padding: 28px 30px;
+    margin-bottom: 28px;
     box-shadow: 0 1px 4px rgba(0,0,0,0.035);
     scroll-margin-top: 104px;
   }
@@ -252,68 +253,200 @@
     color: var(--accent);
     background: var(--accent-bg);
     border: 1px solid var(--accent-bd);
-    padding: 2px 10px;
+    padding: 3px 11px;
     border-radius: 999px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .act h2 {
-    margin: 0 0 8px;
-    font-size: 21px;
-    line-height: 1.38;
+    margin: 0 0 12px;
+    font-size: 21.5px;
+    line-height: 1.4;
     color: var(--ink);
   }
   .act-lead {
-    font-size: 15px;
+    font-size: 15.2px;
+    line-height: 1.88;
     color: var(--ink-2);
-    margin: 0 0 18px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--border);
+    margin: 0 0 22px;
+    padding: 13px 16px;
+    background: #faf8f3;
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--border-strong);
+    border-radius: 9px;
   }
   .act h3 {
-    margin: 24px 0 10px;
+    margin: 34px 0 14px;
     font-size: 17px;
-    line-height: 1.45;
+    line-height: 1.48;
     color: var(--ink);
-    padding-left: 10px;
-    border-left: 3.5px solid var(--accent);
+    padding: 8px 14px;
+    background: linear-gradient(90deg, var(--accent-bg) 0%, rgba(239, 246, 255, 0) 92%);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
   }
-  .act p { margin: 8px 0 12px; color: var(--ink); }
-  .act ul, .act ol { margin: 8px 0 14px; padding-left: 22px; }
-  .act li { margin-bottom: 6px; color: var(--ink); }
-  .act li b, .act p b { color: #111827; }
+  .act p { margin: 12px 0 16px; color: var(--ink); line-height: 1.92; }
+  .act-lead, .act p, .act ul > li, .prose-card, .sub-item, .sub-note, .box-row, .box-sub, code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+  }
+  code {
+    background: var(--sub);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.92em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  /* Structured Knowledge Cards & Sub-item Hierarchy */
+  .act ul {
+    list-style: none;
+    margin: 14px 0 20px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .act ul > li,
+  .prose-card {
+    margin: 0;
+    padding: 15px 18px;
+    background: #fcfbf8;
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--border-strong);
+    border-radius: 10px;
+    color: var(--ink);
+    line-height: 1.88;
+  }
+  .prose-card { margin: 14px 0 18px; }
+  .act ol { margin: 10px 0 16px; padding-left: 22px; }
+  .act li b, .act p b, .prose-card b { color: #111827; }
+
+  .item-head {
+    display: block;
+    font-weight: 700;
+    font-size: 15.6px;
+    color: #111827;
+    padding-bottom: 7px;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+    line-height: 1.55;
+  }
+  .sub-lead {
+    display: block;
+    margin: 2px 0 8px;
+    color: var(--ink);
+    line-height: 1.86;
+  }
+  .sub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 8px 0 4px;
+  }
+  .sub-item {
+    display: block;
+    padding: 4px 6px 4px 13px;
+    background: transparent;
+    border: none;
+    border-left: 2.5px solid #d4cec0;
+    border-radius: 0 6px 6px 0;
+    line-height: 1.84;
+  }
+  .sub-item.accent { background: rgba(239, 246, 255, 0.45); border-left-color: var(--accent); padding: 6px 10px 6px 13px; }
+  .sub-item.good { background: rgba(240, 253, 244, 0.65); border-left-color: var(--green); padding: 6px 10px 6px 13px; }
+  .sub-item.warn { background: rgba(254, 242, 242, 0.72); border-left-color: var(--red); padding: 6px 10px 6px 13px; }
+  .sub-note {
+    display: block;
+    margin-top: 11px;
+    padding: 9px 13px;
+    background: var(--sub);
+    border: none;
+    border-left: 3px solid var(--border-strong);
+    border-radius: 0 8px 8px 0;
+    font-size: 14.8px;
+    color: var(--ink-2);
+    line-height: 1.82;
+  }
+  .sub-note.warn {
+    background: var(--red-bg);
+    border-left-color: var(--red);
+    color: var(--ink);
+  }
+  .sub-gap { display: block; margin-top: 12px; }
 
   /* Highlight Keyword */
   .kw {
-    background: #fef3c7;
+    background: #fdf4d7;
     padding: 1px 5px;
     border-radius: 4px;
     font-weight: 700;
     color: #1f2328;
+    border-bottom: 1.5px solid #ead388;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
   .num {
-    font-weight: 800;
+    font-weight: 700;
     color: var(--accent);
     background: var(--accent-bg);
-    padding: 0 5px;
+    padding: 0 6px;
     border-radius: 4px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
 
   /* Editorial Callout Boxes */
   .box {
-    border-radius: 10px;
-    padding: 13px 16px;
-    margin: 14px 0 16px;
-    font-size: 14.8px;
-    line-height: 1.75;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 18px 0 22px;
+    font-size: 15px;
+    line-height: 1.86;
     border: 1px solid var(--border);
   }
-  .box-title { font-weight: 700; margin-bottom: 4px; display: block; }
+  .box-title {
+    font-weight: 700;
+    font-size: 15.5px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(0,0,0,0.12);
+    display: block;
+  }
+  .box-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .box-row {
+    display: block;
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed rgba(0,0,0,0.09);
+    border-radius: 0;
+    padding: 9px 2px;
+    line-height: 1.84;
+  }
+  .box-row:first-child { padding-top: 2px; }
+  .box-row:last-child { border-bottom: none; padding-bottom: 2px; }
+  .box-sub {
+    display: block;
+    margin-top: 7px;
+    padding: 5px 8px 5px 11px;
+    background: rgba(255,255,255,0.68);
+    border-left: 2.5px solid rgba(0,0,0,0.18);
+    border-radius: 0 6px 6px 0;
+    line-height: 1.8;
+  }
   .box-why { background: #f8f6f0; border-left: 4px solid #6b7280; }
   .box-num { background: var(--accent-bg); border-color: var(--accent-bd); border-left: 4px solid var(--accent); }
+  .box-num .box-sub { border-left-color: var(--accent); }
   .box-trap { background: var(--red-bg); border-color: var(--red-bd); border-left: 4px solid var(--red); }
-  .box-trap .box-title { color: var(--red); }
+  .box-trap .box-title { color: var(--red); border-bottom-color: rgba(185,28,28,0.18); }
+  .box-trap .box-sub { border-left-color: #f87171; }
   .box-chain { background: var(--green-bg); border-color: var(--green-bd); border-left: 4px solid var(--green); }
-  .box-chain .box-title { color: var(--green); }
+  .box-chain .box-title { color: var(--green); border-bottom-color: rgba(22,101,52,0.18); }
+  .box-chain .box-sub { border-left-color: #4ade80; }
 
   /* High-Quality Figure Container */
   .figure {
@@ -378,17 +511,31 @@
   .seg-note b { color: var(--ink); }
 
   /* Clean Tables */
-  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 16px; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 500px; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0 20px; border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 500px; line-height: 1.82; }
   table.compact { min-width: 0; }
-  th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
   th { background: var(--sub); font-weight: 700; color: var(--ink); white-space: nowrap; }
+  tbody tr:nth-child(even) td { background: #fcfbf8; }
   tr:last-child td { border-bottom: none; }
+  .cell-row {
+    display: block;
+    padding: 4px 0;
+    border-bottom: 1px dashed #ece7dc;
+  }
+  .cell-row:first-child { padding-top: 0; }
+  .cell-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .cell-group {
+    display: block;
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px solid var(--border);
+  }
 
   /* Act Footer Action */
   .act-foot {
-    margin-top: 22px;
-    padding-top: 14px;
+    margin-top: 26px;
+    padding-top: 15px;
     border-top: 1px dashed var(--border-strong);
     display: flex;
     align-items: center;
@@ -399,12 +546,20 @@
   .act-foot-text { font-size: 13.5px; color: var(--ink-3); }
 
   @media (max-width: 680px) {
-    body { font-size: 15.5px; }
+    body { font-size: 15.5px; line-height: 1.88; }
     .book { padding: 14px 10px calc(56px + var(--safe-bottom)); }
-    .preface, .act { padding: 18px 15px; border-radius: 12px; }
+    body.zen-mode .book { padding: calc(14px + var(--safe-top)) 10px calc(82px + var(--safe-bottom)); }
+    .preface, .act { padding: 20px 15px; margin-bottom: 20px; border-radius: 12px; }
     .act h2 { font-size: 19px; }
-    .act h3 { font-size: 16px; }
+    .act h3 { font-size: 16px; margin: 28px 0 12px; padding: 7px 11px; }
+    .act ul { gap: 11px; }
+    .act ul > li, .prose-card { padding: 13px 13px; }
+    .sub-item { padding: 4px 4px 4px 10px; }
+    .sub-item.accent, .sub-item.good, .sub-item.warn { padding: 6px 8px 6px 10px; }
+    .box { padding: 14px 13px; }
+    .box-row { padding: 8px 0; }
     .figure { padding: 11px 10px; }
+    th, td { padding: 10px 11px; }
   }
   @media print {
     .reader-bar, .act-foot, .seg-group, .zen-dock, .zen-progress, .zen-toc-pop { display: none !important; }
@@ -555,7 +710,7 @@
         <text x="26" y="289" font-size="13" font-weight="700" fill="#166534">真高 0m ~ 120m：非管制空域（G / W 类）→ 适飞空域（微/轻/小）</text>
         <line x1="26" y1="305" x2="446" y2="305" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4 3"/>
         <text x="26" y="321" font-size="12" font-weight="700" fill="#15803d">真高 0m ~ 50m：微型无人机（空机 &lt; 0.25kg）适飞上限！</text>
-        <text x="26" y="335" font-size="11.5" fill="#166534">0–120m 轻/小型适飞（2026新民航法：0–120m 备案）；W类自动发识别/无ATC许可</text>
+        <text x="26" y="335" font-size="10.8" fill="#166534">0–120m 轻/小型适飞（2026新民航法：0–120m 备案）；W类自动发识别/无ATC许可</text>
 
         <!-- Right Side: 5880m Plateau Demo & 3 Altitudes -->
         <rect x="474" y="16" width="272" height="196" rx="8" fill="#faf9f6" stroke="#d1ccc0"/>
@@ -593,29 +748,73 @@
 
     <div class="box box-trap">
       <span class="box-title">⚠️ 第一幕必防的 3 个致命空域陷阱</span>
-      1. <b>E 类空域归属（往年题库连错 3 题！）</b>：依据《国家空域基础分类方法》，<b>管制空域 = A、B、C、D、E 类</b>，<b>非管制空域 = G、W 类</b>。且 A–G 类飞行要求主要针对有人机，无人机按《暂行条例》执行，《条例》划设的无人机管制空域<b>不等同于</b>通用空域分类中的管制空域。<br>
-      2. <b>“120 米以下”不等于一定能飞！</b>因为地面还有 <b>8 类法定管制区域</b>（真高再低也得批）——按“三怕”记牢：① <b>怕撞飞机</b>（机场及周边）；② <b>怕泄密涉国安</b>（国界/实控/边境线向我方一侧、军事禁区/管理区/监管场所等涉密单位）；③ <b>怕炸/怕断电断水/怕电磁干扰/怕毁文物</b>（重要军工、核设施、易燃易爆危险品与可燃重要物资仓储；发电厂/变电站/加油气站/供水厂/公共交通与航电水利枢纽/港口/高速/铁路电气化线路及<b>饮用水水源保护区</b>；射电天文台/卫星测控站/航空无线电导航台/雷达站等电磁保护设施；重要革命纪念地和不可移动文物；国家空管领导机构规定的其他区域）。<br>
-      3. <b>谁定、谁公布、谁发情报？</b>各级空管机构<b>确定</b> → 设区的<span class="kw">市级以上人民政府</span><b>公布</b> → 民航管理部门等发布<b>航行情报</b>。管制空域以外供微/轻/小型飞行的叫<span class="kw">适飞空域</span>（不是“适航空域”）。<br>
-      4. <b>合法运行典型限制关系（4 步校验链）</b>：明确任务和机型 → 确认实名登记、操控人员资格、空域与临时禁限飞区 → 判断是否需要申请批准 → 符合机动、气象、通信、避障和应急条件后运行。
+      <div class="box-list">
+        <div class="box-row">1. <b>E 类空域归属（往年题库连错 3 题！）</b>：依据《国家空域基础分类方法》，<b>管制空域 = A、B、C、D、E 类</b>，<b>非管制空域 = G、W 类</b>。且 A–G 类飞行要求主要针对有人机，无人机按《暂行条例》执行，《条例》划设的无人机管制空域<b>不等同于</b>通用空域分类中的管制空域。</div>
+        <div class="box-row">
+          <span class="sub-lead">2. <b>“120 米以下”不等于一定能飞！</b>因为地面还有 <b>8 类法定管制区域</b>（真高再低也得批）——按“三怕”记牢：</span>
+          <span class="box-sub">① <b>怕撞飞机</b>（机场及周边）；</span>
+          <span class="box-sub">② <b>怕泄密涉国安</b>（国界/实控/边境线向我方一侧、军事禁区/管理区/监管场所等涉密单位）；</span>
+          <span class="box-sub">③ <b>怕炸/怕断电断水/怕电磁干扰/怕毁文物</b>（重要军工、核设施、易燃易爆危险品与可燃重要物资仓储；发电厂/变电站/加油气站/供水厂/公共交通与航电水利枢纽/港口/高速/铁路电气化线路及<b>饮用水水源保护区</b>；射电天文台/卫星测控站/航空无线电导航台/雷达站等电磁保护设施；重要革命纪念地和不可移动文物；国家空管领导机构规定的其他区域）。</span>
+        </div>
+        <div class="box-row">3. <b>谁定、谁公布、谁发情报？</b>各级空管机构<b>确定</b> → 设区的<span class="kw">市级以上人民政府</span><b>公布</b> → 民航管理部门等发布<b>航行情报</b>。管制空域以外供微/轻/小型飞行的叫<span class="kw">适飞空域</span>（不是“适航空域”）。</div>
+        <div class="box-row">4. <b>合法运行典型限制关系（4 步校验链）</b>：明确任务和机型 → 确认实名登记、操控人员资格、空域与临时禁限飞区 → 判断是否需要申请批准 → 符合机动、气象、通信、避障和应急条件后运行。</div>
+      </div>
     </div>
 
     <h3>3. 把“五级分类 + 融合飞行 + 适航四证 + 2026 新政”串成四道安检门</h3>
     <p>要判断一次飞行到底合不合法，像过机场安检一样依次过四道门：</p>
     <ul>
-      <li><b>第 1 道门 · 看机器多重（《暂行条例》法定五级，边界最易考！）</b>：<br>
-        越轻越自由，越重越接近有人机——<span class="kw">微型</span>（空机 &lt;<span class="num">0.25kg</span>，适飞上限仅 <span class="num">50m</span>，须实名、免执照）→ <span class="kw">轻型</span>（空机 ≤<span class="num">4kg</span> <b>且</b> MTOW ≤<span class="num">7kg</span>，适飞 ≤120m）→ <span class="kw">小型</span>（空机 ≤<span class="num">15kg</span> <b>或</b> MTOW ≤<span class="num">25kg</span>，<b>从小型起必须拿操控员执照</b>，经营须 OC）→ <span class="kw">中型</span>（MTOW ≤<span class="num">150kg</span>，执照+OC+责任险+适航）→ <span class="kw">大型</span>（MTOW &gt;<span class="num">150kg</span>，对标有人机最严管理）。<br>
-        <i>地狱陷阱：</i>空机 3.8kg 但最大起飞重量 8.5kg 的飞机属于<b>小型</b>（因为轻型要同时满足 ≤4kg <b>且</b> ≤7kg），必须持操控员执照！且<b>所有五级（含微型）都必须在民航局 UOM 平台实名登记</b>。
+      <li>
+        <span class="item-head">第 1 道门 · 看机器多重（《暂行条例》法定五级，边界最易考！）：</span>
+        <span class="sub-lead">越轻越自由，越重越接近有人机——</span>
+        <div class="sub-list">
+          <span class="sub-item"><span class="kw">微型</span>（空机 &lt;<span class="num">0.25kg</span>，适飞上限仅 <span class="num">50m</span>，须实名、免执照）→</span>
+          <span class="sub-item"><span class="kw">轻型</span>（空机 ≤<span class="num">4kg</span> <b>且</b> MTOW ≤<span class="num">7kg</span>，适飞 ≤120m）→</span>
+          <span class="sub-item accent"><span class="kw">小型</span>（空机 ≤<span class="num">15kg</span> <b>或</b> MTOW ≤<span class="num">25kg</span>，<b>从小型起必须拿操控员执照</b>，经营须 OC）→</span>
+          <span class="sub-item"><span class="kw">中型</span>（MTOW ≤<span class="num">150kg</span>，执照+OC+责任险+适航）→</span>
+          <span class="sub-item"><span class="kw">大型</span>（MTOW &gt;<span class="num">150kg</span>，对标有人机最严管理）。</span>
+        </div>
+        <span class="sub-note warn"><i>地狱陷阱：</i>空机 3.8kg 但最大起飞重量 8.5kg 的飞机属于<b>小型</b>（因为轻型要同时满足 ≤4kg <b>且</b> ≤7kg），必须持操控员执照！且<b>所有五级（含微型）都必须在民航局 UOM 平台实名登记</b>。</span>
       </li>
-      <li><b>第 2 道门 · 看要不要和有人机混飞（融合飞行，第 22 条）</b>：<br>
-        正常情况下无人机应与有人机<span class="kw">隔离飞行</span>；在同一空域共同运行叫<span class="kw">融合飞行</span>。哪些免批？想一想“最没威胁的两种”：① <b>微/轻型在适飞空域内</b>；② <b>常规农用作业</b>（农用机 ≤150kg 在农田适飞空域远离人群，国家特开绿色通道：免批融合、免执照、免 OC，仅需厂商培训的<b>操作证书</b>）。<br>
-        哪些<b>必须经空管机构批准</b>（5 类）？口诀：<b>“警海应 + 大持证 + 中持证300 + 小300 + 轻上方300”</b>——① 警察/海关/应急管理部门无人机与本部门有人机同空域/机场；② <b>取得适航许可</b>的大型机；③ <b>取得适航许可</b>的中型机 ≤<span class="num">300m</span>（注意：没取适航许可不批！）；④ 小型机 ≤<span class="num">300m</span>；⑤ 轻型机在适飞空域上方 ≤<span class="num">300m</span>。
+      <li>
+        <span class="item-head">第 2 道门 · 看要不要和有人机混飞（融合飞行，第 22 条）：</span>
+        <span class="sub-lead">正常情况下无人机应与有人机<span class="kw">隔离飞行</span>；在同一空域共同运行叫<span class="kw">融合飞行</span>。哪些免批？想一想“最没威胁的两种”：</span>
+        <div class="sub-list">
+          <span class="sub-item good">① <b>微/轻型在适飞空域内</b>；</span>
+          <span class="sub-item good">② <b>常规农用作业</b>（农用机 ≤150kg 在农田适飞空域远离人群，国家特开绿色通道：免批融合、免执照、免 OC，仅需厂商培训的<b>操作证书</b>）。</span>
+        </div>
+        <span class="sub-lead sub-gap">哪些<b>必须经空管机构批准</b>（5 类）？口诀：<b>“警海应 + 大持证 + 中持证300 + 小300 + 轻上方300”</b>——</span>
+        <div class="sub-list">
+          <span class="sub-item accent">① 警察/海关/应急管理部门无人机与本部门有人机同空域/机场；</span>
+          <span class="sub-item accent">② <b>取得适航许可</b>的大型机；</span>
+          <span class="sub-item accent">③ <b>取得适航许可</b>的中型机 ≤<span class="num">300m</span>（注意：没取适航许可不批！）；</span>
+          <span class="sub-item accent">④ 小型机 ≤<span class="num">300m</span>；</span>
+          <span class="sub-item accent">⑤ 轻型机在适飞空域上方 ≤<span class="num">300m</span>。</span>
+        </div>
       </li>
-      <li><b>第 3 道门 · 想商业化赚钱？拿齐“造车卖车四张证”</b>：<br>
-        用造出租车类比秒记：画图纸要安全过审 = <span class="kw">TC（型号合格审定，审设计）</span> → 建工厂批产要质检过关 = <span class="kw">PC（生产许可审定，审生产，别写错成 PCC）</span> → 每辆车出厂要单车体检 = <span class="kw">AC（单机适航合格审定，审单架）</span>（以上三证依 <span class="kw">CCAR-21</span>）→ 真正拉客运营赚钱要办营运证 = <span class="kw">OC（运营合格证，依 CCAR-92）</span>。只有取证才能证明安全可靠、合法入市，所以适航取证是商业化的前提。
+      <li>
+        <span class="item-head">第 3 道门 · 想商业化赚钱？拿齐“造车卖车四张证”：</span>
+        <span class="sub-lead">用造出租车类比秒记：</span>
+        <div class="sub-list">
+          <span class="sub-item">画图纸要安全过审 = <span class="kw">TC（型号合格审定，审设计）</span> →</span>
+          <span class="sub-item">建工厂批产要质检过关 = <span class="kw">PC（生产许可审定，审生产，别写错成 PCC）</span> →</span>
+          <span class="sub-item">每辆车出厂要单车体检 = <span class="kw">AC（单机适航合格审定，审单架）</span>（以上三证依 <span class="kw">CCAR-21</span>）→</span>
+          <span class="sub-item accent">真正拉客运营赚钱要办营运证 = <span class="kw">OC（运营合格证，依 CCAR-92）</span>。</span>
+        </div>
+        <span class="sub-note">只有取证才能证明安全可靠、合法入市，所以适航取证是商业化的前提。</span>
       </li>
-      <li><b>第 4 道门 · 谁来管 &amp; 2024→2026 法规演进时间线</b>：<br>
-        管理权：2014–2018 民航局曾委托 AOPA；<b>2018 年起中国民用航空局（<span class="kw">CAAC</span>）已收回直管</b>，现通过 <span class="kw">UOM 平台</span>统一监管，形成“<b>民航管执照运行、空军管空域调配、公安管治安查处</b>”格局。<br>
-        时间线串记：~2006 应用探索 → 2006–2020 规范发展 → 2021~至今普及应用 → <span class="num">2024.1.1</span>《无人驾驶航空器飞行管理暂行条例》（761号令，第2/10/11/16-17/19-20/22/26条）施行成为“低空经济元年” → <span class="num">2026.5.1</span>《实名登记和激活要求》《运行识别规范》两项强制国标施行（<b>一机一码、激活核验、全程可溯</b>） → <span class="num">2026.7.1</span> 新修订《民用航空法》施行（首设“发展促进”专章，<b>300m 以下分类分级：0–120m 备案、120–300m 简化报备</b>） → 《规划纲要（2026—2030）》确立“<b>先载货后载人、先隔离后融合、先远郊后城区</b>” → 北京 2026.5.1 全市管制禁售禁带，<b>2026.11.15 升级全域禁飞 + 全域禁存</b>（属地更严规定优先适用）。
+      <li>
+        <span class="item-head">第 4 道门 · 谁来管 &amp; 2024→2026 法规演进时间线：</span>
+        <span class="sub-lead">管理权：2014–2018 民航局曾委托 AOPA；<b>2018 年起中国民用航空局（<span class="kw">CAAC</span>）已收回直管</b>，现通过 <span class="kw">UOM 平台</span>统一监管，形成“<b>民航管执照运行、空军管空域调配、公安管治安查处</b>”格局。</span>
+        <span class="sub-lead sub-gap">时间线串记：</span>
+        <div class="sub-list">
+          <span class="sub-item">~2006 应用探索 → 2006–2020 规范发展 → 2021~至今普及应用 →</span>
+          <span class="sub-item accent"><span class="num">2024.1.1</span>《无人驾驶航空器飞行管理暂行条例》（761号令，第2/10/11/16-17/19-20/22/26条）施行成为“低空经济元年” →</span>
+          <span class="sub-item accent"><span class="num">2026.5.1</span>《实名登记和激活要求》《运行识别规范》两项强制国标施行（<b>一机一码、激活核验、全程可溯</b>） →</span>
+          <span class="sub-item accent"><span class="num">2026.7.1</span> 新修订《民用航空法》施行（首设“发展促进”专章，<b>300m 以下分类分级：0–120m 备案、120–300m 简化报备</b>） →</span>
+          <span class="sub-item">《规划纲要（2026—2030）》确立“<b>先载货后载人、先隔离后融合、先远郊后城区</b>” →</span>
+          <span class="sub-item warn">北京 2026.5.1 全市管制禁售禁带，<b>2026.11.15 升级全域禁飞 + 全域禁存</b>（属地更严规定优先适用）。</span>
+        </div>
       </li>
     </ul>
 
@@ -701,20 +900,48 @@
 
     <div class="box box-why">
       <span class="box-title">🧭 为什么 eVTOL 必须用“分布式电推进”？</span>
-      传统直升机如果唯一一台发动机或主旋翼坏了，基本就完了；而且燃油发动机吵得居民睡不着、污染还大。eVTOL 把一个大引擎拆成很多组由独立电池供电的小电机（<b>分布式电推进</b>）：① <b>高安全</b>（坏一两个照样稳稳迫降，多余度冗余）；② <b>低噪声</b>（桨尖速度低、电机安静）；③ <b>零排放</b>、运维成本远低于燃油直升机。<br>
-      它的 <b>6 大关键技术</b> 顺着造机流程记就行：总体气动设计 → 分布式电推进 → 长续航电池（锂电/氢燃料） → 智能驾驶飞行 → 低空交通数字化体系 → 安全与适航（结构抗坠、电池防火、多余度、应急策略）。
+      <div class="box-list">
+        <div class="box-row">
+          <span class="sub-lead">传统直升机如果唯一一台发动机或主旋翼坏了，基本就完了；而且燃油发动机吵得居民睡不着、污染还大。eVTOL 把一个大引擎拆成很多组由独立电池供电的小电机（<b>分布式电推进</b>）：</span>
+          <span class="box-sub">① <b>高安全</b>（坏一两个照样稳稳迫降，多余度冗余）；</span>
+          <span class="box-sub">② <b>低噪声</b>（桨尖速度低、电机安静）；</span>
+          <span class="box-sub">③ <b>零排放</b>、运维成本远低于燃油直升机。</span>
+        </div>
+        <div class="box-row">
+          它的 <b>6 大关键技术</b> 顺着造机流程记就行：总体气动设计 → 分布式电推进 → 长续航电池（锂电/氢燃料） → 智能驾驶飞行 → 低空交通数字化体系 → 安全与适航（结构抗坠、电池防火、多余度、应急策略）。
+        </div>
+      </div>
     </div>
 
     <h3>2. 能源与冗余的物理短板（两个必考对比！）</h3>
     <ul>
-      <li><b>四种动力方案对比</b>：
-        ① <span class="kw">电动（LiPo）</span>低噪零排、维护简，但<b>短板是<span class="kw">能量密度较低</span></b>（~250 Wh/kg，多旋翼航时仅 25–40 min）；
-        ② <span class="kw">油动</span>能量密度高达 ~13000 Wh/kg（航时 2–10 h），但噪声振动大、维护复杂；
-        ③ <span class="kw">油电混动</span>“发动机发电 + 电池储能 + 电机推进”，平滑输出降油耗；
-        ④ <span class="kw">氢燃料电池</span>能量密度高且零排放，但<b>短板是<span class="kw">比功率较低</span></b>（垂直起降那 5–90 秒需要猛踩大功率，氢燃料反应来不及瞬间爆发，所以必须搭一块锂电池扛峰值功率！同时受储氢瓶成本与加氢基建制约）。
+      <li>
+        <span class="item-head">四种动力方案对比：</span>
+        <div class="sub-list">
+          <span class="sub-item">① <span class="kw">电动（LiPo）</span>低噪零排、维护简，但<b>短板是<span class="kw">能量密度较低</span></b>（~250 Wh/kg，多旋翼航时仅 25–40 min）；</span>
+          <span class="sub-item">② <span class="kw">油动</span>能量密度高达 ~13000 Wh/kg（航时 2–10 h），但噪声振动大、维护复杂；</span>
+          <span class="sub-item">③ <span class="kw">油电混动</span>“发动机发电 + 电池储能 + 电机推进”，平滑输出降油耗；</span>
+          <span class="sub-item accent">④ <span class="kw">氢燃料电池</span>能量密度高且零排放，但<b>短板是<span class="kw">比功率较低</span></b>（垂直起降那 5–90 秒需要猛踩大功率，氢燃料反应来不及瞬间爆发，所以必须搭一块锂电池扛峰值功率！同时受储氢瓶成本与加氢基建制约）。</span>
+        </div>
       </li>
-      <li><b>多旋翼容错冗余对比</b>：为什么工业重载（如大疆 M350/植保/影视挂机）爱用六/八旋翼？因为<span class="kw">四旋翼</span>成本最低但<b>单桨失效难以安全着陆</b>；<span class="kw">六旋翼</span>可承受 <b>1–2 桨失效</b>；<span class="kw">八旋翼</span>冗余最高可承受 <b>2–3 桨失效</b>（另注：单旋翼带尾桨抗风续航强；共轴双旋翼上下对转取消尾桨、机身紧凑）。</li>
-      <li><b>无人机 ≠ 航空模型 &amp; 3D 任务</b>：航模是<b>体育运动器材</b>（比例遥控、无任务自主能力、归体育总局/ASFC 管）；无人机是<b>执行任务的航空器</b>（有飞控能自主/程序智能控制、归民航与国家空管管）。无人机无人员伤亡风险，最适合执行“<span class="kw">3D”任务（枯燥 Dull、恶劣 Dirty、危险 Dangerous）</span>，但局限是复杂感知决策弱于人、抗极端气象有限、依赖数据链易受干扰。选型要综合权衡 <b>8 项性能指标</b>：起飞质量与载荷、航程航时、实用升限、速度爬升、稳定抗风、定位导航避障、通信能力、能源与补给。</li>
+      <li>
+        <span class="item-head">多旋翼容错冗余对比：</span>
+        <span class="sub-lead">为什么工业重载（如大疆 M350/植保/影视挂机）爱用六/八旋翼？因为</span>
+        <div class="sub-list">
+          <span class="sub-item"><span class="kw">四旋翼</span>成本最低但<b>单桨失效难以安全着陆</b>；</span>
+          <span class="sub-item"><span class="kw">六旋翼</span>可承受 <b>1–2 桨失效</b>；</span>
+          <span class="sub-item good"><span class="kw">八旋翼</span>冗余最高可承受 <b>2–3 桨失效</b></span>
+        </div>
+        <span class="sub-note">（另注：单旋翼带尾桨抗风续航强；共轴双旋翼上下对转取消尾桨、机身紧凑）。</span>
+      </li>
+      <li>
+        <span class="item-head">无人机 ≠ 航空模型 &amp; 3D 任务：</span>
+        <div class="sub-list">
+          <span class="sub-item">航模是<b>体育运动器材</b>（比例遥控、无任务自主能力、归体育总局/ASFC 管）；无人机是<b>执行任务的航空器</b>（有飞控能自主/程序智能控制、归民航与国家空管管）。</span>
+          <span class="sub-item">无人机无人员伤亡风险，最适合执行“<span class="kw">3D”任务（枯燥 Dull、恶劣 Dirty、危险 Dangerous）</span>，但局限是复杂感知决策弱于人、抗极端气象有限、依赖数据链易受干扰。</span>
+          <span class="sub-item accent">选型要综合权衡 <b>8 项性能指标</b>：起飞质量与载荷、航程航时、实用升限、速度爬升、稳定抗风、定位导航避障、通信能力、能源与补给。</span>
+        </div>
+      </li>
     </ul>
 
     <h3>3. 把无人机系统（UAS）拆成“人体的四大器官”</h3>
@@ -724,21 +951,45 @@
         <thead><tr><th style="width:18%">人体类比</th><th style="width:22%">UAS 模块</th><th>核心元件与必考技术点</th></tr></thead>
         <tbody>
           <tr><td><b>肌肉骨骼</b></td><td>平台动力与机体</td><td>无刷电机（BLDC，KV值配桨）+ <b>电调 ESC</b>（将飞控 PWM/DShot 信号转为三相交流电驱电机）+ 螺旋桨 + 动力电池。</td></tr>
-          <tr><td><b>内耳平衡+眼睛</b></td><td>导航与感知载荷</td><td><b>导航 4 件套</b>：<b>IMU</b>(3轴陀螺+3轴加计)、<b>GNSS/RTK</b>(厘米级)、<b>气压计</b>(相对高度±0.1m，怕气流温度)、<b>磁罗盘</b>(航向，怕金属电磁干扰)。<br><b>感知与任务载荷</b>：<b>视觉+VIO</b>（<span class="kw">GPS 拒止首选</span>，提供<b>语义信息</b>）、<b>LiDAR</b>（±5cm三维点云穿植被，提供<b>几何结构</b>）、<b>77 GHz 毫米波雷达</b>（穿透雨雾烟尘全天候避障）、<b>光电吊舱</b>（可见光+红外+测距）、<b>多/高光谱</b>（NDVI植被指数）、<b>SAR 合成孔径雷达</b>（微波成像，<span class="kw">全天时全天候穿透云雨雾</span>）。</td></tr>
-          <tr><td><b>大脑与神经</b></td><td>飞控 + 三条数据链</td><td>飞控是“<span class="kw">四遥</span>”（遥测/遥控/遥调/遥信）执行中枢；三条链路：<b>遥控 RC</b>（2.4/5.8GHz 上传指令，≤30ms）、<b>遥测 Telemetry</b>（433/915MHz 下传姿态电量，事实协议标准 <span class="kw">MAVLink</span>，v2 引入签名校验防劫持）、<b>图传 Video</b>（回传视频）；链路关键指标为<b>通信距离、带宽、时延、误码率、抗干扰和备用链路</b>（扩频/跳频/加密）。研发仿真分 <b>SITL</b>（纯软件跑 PC）与 <b>HITL</b>（真实飞控硬件接入测故障注入）。</td></tr>
-          <tr><td><b>后方指挥部</b></td><td>地面站 GCS（6 组成）</td><td>记“<b>3 个控制站 + 分发 + 链路终端 + 中央规划机</b>”：① <b>系统控制站</b>（健康告警）、② <b>飞行器操作控制站</b>（航迹姿态指令）、③ <b>任务载荷控制站</b>（吊舱雷达控制）、④ <b>数据分发与分析系统</b>、⑤ <b>数据链路地面终端</b>、⑥ <b>中央处理与任务规划计算机</b>（轻小型集成便携地面站）。当前适航与法规强制要求保持“<span class="kw">人在回路监督</span>”。</td></tr>
+          <tr><td><b>内耳平衡+眼睛</b></td><td>导航与感知载荷</td><td>
+            <span class="cell-row"><b>导航 4 件套</b>：<b>IMU</b>(3轴陀螺+3轴加计)、<b>GNSS/RTK</b>(厘米级)、<b>气压计</b>(相对高度±0.1m，怕气流温度)、<b>磁罗盘</b>(航向，怕金属电磁干扰)。</span>
+            <span class="cell-group">
+              <span class="cell-row"><b>感知与任务载荷</b>：</span>
+              <span class="cell-row"><b>视觉+VIO</b>（<span class="kw">GPS 拒止首选</span>，提供<b>语义信息</b>）、</span>
+              <span class="cell-row"><b>LiDAR</b>（±5cm三维点云穿植被，提供<b>几何结构</b>）、</span>
+              <span class="cell-row"><b>77 GHz 毫米波雷达</b>（穿透雨雾烟尘全天候避障）、</span>
+              <span class="cell-row"><b>光电吊舱</b>（可见光+红外+测距）、<b>多/高光谱</b>（NDVI植被指数）、</span>
+              <span class="cell-row"><b>SAR 合成孔径雷达</b>（微波成像，<span class="kw">全天时全天候穿透云雨雾</span>）。</span>
+            </span>
+          </td></tr>
+          <tr><td><b>大脑与神经</b></td><td>飞控 + 三条数据链</td><td>
+            <span class="cell-row">飞控是“<span class="kw">四遥</span>”（遥测/遥控/遥调/遥信）执行中枢；</span>
+            <span class="cell-row">三条链路：<b>遥控 RC</b>（2.4/5.8GHz 上传指令，≤30ms）、</span>
+            <span class="cell-row"><b>遥测 Telemetry</b>（433/915MHz 下传姿态电量，事实协议标准 <span class="kw">MAVLink</span>，v2 引入签名校验防劫持）、</span>
+            <span class="cell-row"><b>图传 Video</b>（回传视频）；</span>
+            <span class="cell-row">链路关键指标为<b>通信距离、带宽、时延、误码率、抗干扰和备用链路</b>（扩频/跳频/加密）。</span>
+            <span class="cell-row">研发仿真分 <b>SITL</b>（纯软件跑 PC）与 <b>HITL</b>（真实飞控硬件接入测故障注入）。</span>
+          </td></tr>
+          <tr><td><b>后方指挥部</b></td><td>地面站 GCS（6 组成）</td><td>
+            <span class="cell-row">记“<b>3 个控制站 + 分发 + 链路终端 + 中央规划机</b>”：</span>
+            <span class="cell-row">① <b>系统控制站</b>（健康告警）、② <b>飞行器操作控制站</b>（航迹姿态指令）、③ <b>任务载荷控制站</b>（吊舱雷达控制）、</span>
+            <span class="cell-row">④ <b>数据分发与分析系统</b>、⑤ <b>数据链路地面终端</b>、⑥ <b>中央处理与任务规划计算机</b>（轻小型集成便携地面站）。</span>
+            <span class="cell-row">当前适航与法规强制要求保持“<span class="kw">人在回路监督</span>”。</span>
+          </td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="box box-chain">
       <span class="box-title">🧭 系统选择逻辑速查（6 类任务需求 → 怎么选型？）</span>
-      • <b>悬停和精细作业</b> → 旋翼、多旋翼；<br>
-      • <b>长航程、大面积覆盖</b> → 固定翼、复合翼；<br>
-      • <b>无跑道且需要较快巡航</b> → 垂直起降固定翼、倾转推进 eVTOL；<br>
-      • <b>城市短途载人</b> → 具有适航基础的安全冗余 eVTOL；<br>
-      • <b>大面积农田植保</b> → 重点看载重、作业流量、喷施均匀性、续航与田间补给效率；<br>
-      • <b>灾区搜救</b> → 重点看垂直起降、抗风、红外探测、通信和自主避障。
+      <div class="box-list">
+        <div class="box-row">• <b>悬停和精细作业</b> → 旋翼、多旋翼；</div>
+        <div class="box-row">• <b>长航程、大面积覆盖</b> → 固定翼、复合翼；</div>
+        <div class="box-row">• <b>无跑道且需要较快巡航</b> → 垂直起降固定翼、倾转推进 eVTOL；</div>
+        <div class="box-row">• <b>城市短途载人</b> → 具有适航基础的安全冗余 eVTOL；</div>
+        <div class="box-row">• <b>大面积农田植保</b> → 重点看载重、作业流量、喷施均匀性、续航与田间补给效率；</div>
+        <div class="box-row">• <b>灾区搜救</b> → 重点看垂直起降、抗风、红外探测、通信和自主避障。</div>
+      </div>
     </div>
 
     <div class="act-foot">
@@ -757,25 +1008,40 @@
 
     <h3>1. 四旋翼力学与建模：破除 3 个高频迷思</h3>
     <ul>
-      <li><b>迷思 ① 为什么相邻反向、对角同向？怎么不用舵面就实现“偏航”？</b><br>
-        螺旋桨顺时针猛转推空气，空气就会给机身一个逆时针的<b>反作用力矩（反扭矩）</b>。如果四个桨全顺时针转，机身自己就会像陀螺一样反着疯转！把相邻桨设为反向、对角设为同向，悬停时 2 个顺时针 + 2 个逆时针的反扭矩刚好抵消，顺带减小<b>陀螺效应</b>。<br>
-        四旋翼全靠调转速控制六自由度：<b>四桨同增减 → 升降</b>；<b>左右差 → 滚转</b>；<b>前后差 → 俯仰</b>；如果<b>把一对对角顺时针桨加速、另一对逆时针桨等量减速</b>，总拉力不变（不升降、不歪），但反扭矩失衡 → 机身原地绕垂直轴产生<b>纯偏航（Yaw）</b>！（地狱卷原题秒解！）
+      <li>
+        <span class="item-head">迷思 ① 为什么相邻反向、对角同向？怎么不用舵面就实现“偏航”？</span>
+        <div class="sub-list">
+          <span class="sub-item">螺旋桨顺时针猛转推空气，空气就会给机身一个逆时针的<b>反作用力矩（反扭矩）</b>。如果四个桨全顺时针转，机身自己就会像陀螺一样反着疯转！把相邻桨设为反向、对角设为同向，悬停时 2 个顺时针 + 2 个逆时针的反扭矩刚好抵消，顺带减小<b>陀螺效应</b>。</span>
+          <span class="sub-item accent">四旋翼全靠调转速控制六自由度：<b>四桨同增减 → 升降</b>；<b>左右差 → 滚转</b>；<b>前后差 → 俯仰</b>；如果<b>把一对对角顺时针桨加速、另一对逆时针桨等量减速</b>，总拉力不变（不升降、不歪），但反扭矩失衡 → 机身原地绕垂直轴产生<b>纯偏航（Yaw）</b>！（地狱卷原题秒解！）</span>
+        </div>
       </li>
-      <li><b>迷思 ② 为什么搞“机体坐标系”和“地球坐标系”两个坐标系？</b><br>
-        陀螺仪和加速度计（IMU）焊死在机身上，测出来的都是“相对于机身前/右/下”的加速度和角速度（<b>机体坐标系</b>）；而我们要飞去的经纬度航点是画在地球上的（<b>地球坐标系</b>）。把两者翻译连通的数学桥梁，就是依赖三个<span class="kw">欧拉角</span>（绕纵轴<b>滚转角</b>、绕横轴<b>俯仰角</b>、绕垂直轴<b>偏航角</b>）的<span class="kw">旋转矩阵</span>。
+      <li>
+        <span class="item-head">迷思 ② 为什么搞“机体坐标系”和“地球坐标系”两个坐标系？</span>
+        <div class="sub-list">
+          <span class="sub-item">陀螺仪和加速度计（IMU）焊死在机身上，测出来的都是“相对于机身前/右/下”的加速度和角速度（<b>机体坐标系</b>）；而我们要飞去的经纬度航点是画在地球上的（<b>地球坐标系</b>）。</span>
+          <span class="sub-item accent">把两者翻译连通的数学桥梁，就是依赖三个<span class="kw">欧拉角</span>（绕纵轴<b>滚转角</b>、绕横轴<b>俯仰角</b>、绕垂直轴<b>偏航角</b>）的<span class="kw">旋转矩阵</span>。</span>
+        </div>
       </li>
-      <li><b>迷思 ③ 既然假设了“几何中心与重心重合”，为什么还必须考虑转动惯量？</b>（超高频判断题！）<br>
-        教学简化模型做 3 个假设：均匀对称刚体（质量惯量恒定）、几何中心与重心重合、主要考虑重力和拉力（拉力与反力矩近似与<b>转速平方</b>成正比）。质心<b>平动</b>看<span class="kw">牛顿第二定律</span>（F=ma）；但绕质心<b>转动</b>看<span class="kw">欧拉方程</span>——“重心重合”只说明重力不产生偏心翻倒力矩，<b>绝不代表转动容易度（质量分布 = 转动惯量）消失了</b>！好比同样重量的杠铃，铁片放中间和放两端都重心重合，但两端放铁片拧起来费劲得多，这就是转动惯量，绝对不能忽略！另外，实际工程还必须补入风扰、气动干扰、地面效应、执行器饱和、传感器噪声和结构柔性。
+      <li>
+        <span class="item-head">迷思 ③ 既然假设了“几何中心与重心重合”，为什么还必须考虑转动惯量？（超高频判断题！）</span>
+        <div class="sub-list">
+          <span class="sub-item">教学简化模型做 3 个假设：均匀对称刚体（质量惯量恒定）、几何中心与重心重合、主要考虑重力和拉力（拉力与反力矩近似与<b>转速平方</b>成正比）。</span>
+          <span class="sub-item warn">质心<b>平动</b>看<span class="kw">牛顿第二定律</span>（F=ma）；但绕质心<b>转动</b>看<span class="kw">欧拉方程</span>——“重心重合”只说明重力不产生偏心翻倒力矩，<b>绝不代表转动容易度（质量分布 = 转动惯量）消失了</b>！好比同样重量的杠铃，铁片放中间和放两端都重心重合，但两端放铁片拧起来费劲得多，这就是转动惯量，绝对不能忽略！</span>
+        </div>
+        <span class="sub-note">另外，实际工程还必须补入风扰、气动干扰、地面效应、执行器饱和、传感器噪声和结构柔性。</span>
       </li>
     </ul>
 
     <h3>2. 用“开车”秒懂三层飞控闭环 &amp; PID 调参（可点击对比波形！）</h3>
-    <p>
-      把飞控三层结构想象成<b>你在高速上开车</b>：
-      最外层<span class="kw">制导回路</span> = <b>手机导航</b>（决定位置、速度和轨迹，“往哪里飞”）→
-      核心中层<span class="kw">稳定回路（自动驾驶仪）</span> = <b>你稳住方向盘不让车画龙</b>（维持滚转/俯仰/偏航姿态稳定，“怎么稳住姿态”）→
-      最内层<span class="kw">舵回路</span> = <b>手脚转动方向盘、踩油门</b>（驱动电机/舵机/舵面执行基础动作）。三层嵌套构成“<b>规划—稳定—执行</b>”闭环。
-    </p>
+    <div class="prose-card">
+      <span class="sub-lead">把飞控三层结构想象成<b>你在高速上开车</b>：</span>
+      <div class="sub-list">
+        <span class="sub-item accent">最外层<span class="kw">制导回路</span> = <b>手机导航</b>（决定位置、速度和轨迹，“往哪里飞”）→</span>
+        <span class="sub-item accent">核心中层<span class="kw">稳定回路（自动驾驶仪）</span> = <b>你稳住方向盘不让车画龙</b>（维持滚转/俯仰/偏航姿态稳定，“怎么稳住姿态”）→</span>
+        <span class="sub-item accent">最内层<span class="kw">舵回路</span> = <b>手脚转动方向盘、踩油门</b>（驱动电机/舵机/舵面执行基础动作）。</span>
+      </div>
+      <span class="sub-note">三层嵌套构成“<b>规划—稳定—执行</b>”闭环。</span>
+    </div>
     <p>
       四旋翼通常用<span class="kw">串级 PID</span>（外环管位置/姿态角，内环管速度/角速度），控制律 <code>u(t) = Kp·e(t) + Ki·∫e(t)dt + Kd·de(t)/dt</code>。点击下面 4 个按钮，5 秒看懂每个参数调太大会出什么故障：
     </p>
@@ -815,9 +1081,31 @@
 
     <h3>3. 飞机飞稳之后，怎么安排它干活？（任务规划 → 任务分配 → 动态应急）</h3>
     <ul>
-      <li><b>任务规划的三层次、4 核心要求与 6 流程</b>：战略级（任务分解）→ 战役级（航迹规划）→ 战术级（动作与控制分配）；<b>4 项核心要求</b>：在<b>指定时间抵达指定位置</b>、完成任务指标、满足安全/空域/性能约束、能处理动态环境与突发事件；执行流程记住六步口诀<b>“先建模、后求解、再验证”</b>：需求分析 → 环境与威胁建模（地形、雷达探测、高炮、地空导弹、气象）→ 航迹规划 → 载荷分配 → 仿真验证 → 装订执行。它具备 <b>4 大特点</b>：<span class="kw">复杂性</span>（多因素耦合）、<span class="kw">自主性</span>、<span class="kw">实时性</span>、<span class="kw">协同性</span>。</li>
-      <li><b>任务分配 3 情形 &amp; 3 方法</b>：三种情形为<span class="kw">单无人机多任务</span>、<span class="kw">多无人机多目标</span>、<span class="kw">动态目标分配</span>。怎么分活？① <b>集中式</b>（一个大脑掌握全局信息，用改进粒子群 PSO 求全局最优，但中心挂了或断网就瘫痪）；② <b>分布式</b>（靠<b>市场竞拍/拍卖合同网</b>机制各自报价抢单，<b>适合通信与计算受限场景</b>、鲁棒极强，代价是可能非全局最优）；③ <b>混合式</b>（中心定大盘，成员局部微调）。</li>
-      <li><b>为什么必须有“在线重规划”与异常处置？</b>离线规划只看旧地图；天上可能突遇浓雾、新障碍、临时禁飞区或电量告急，地面站持续监测状态/偏离/电量/通信/环境/载荷，一旦异常立即在毫秒至秒级执行 <b>5 类应急动作</b>：<b>航线重规划、航点绕飞、任务重分配、降速/悬停/改高度、紧急返航/备降/安全迫降</b>。</li>
+      <li>
+        <span class="item-head">任务规划的三层次、4 核心要求与 6 流程：</span>
+        <div class="sub-list">
+          <span class="sub-item">战略级（任务分解）→ 战役级（航迹规划）→ 战术级（动作与控制分配）；</span>
+          <span class="sub-item"><b>4 项核心要求</b>：在<b>指定时间抵达指定位置</b>、完成任务指标、满足安全/空域/性能约束、能处理动态环境与突发事件；</span>
+          <span class="sub-item accent">执行流程记住六步口诀<b>“先建模、后求解、再验证”</b>：需求分析 → 环境与威胁建模（地形、雷达探测、高炮、地空导弹、气象）→ 航迹规划 → 载荷分配 → 仿真验证 → 装订执行。</span>
+          <span class="sub-item">它具备 <b>4 大特点</b>：<span class="kw">复杂性</span>（多因素耦合）、<span class="kw">自主性</span>、<span class="kw">实时性</span>、<span class="kw">协同性</span>。</span>
+        </div>
+      </li>
+      <li>
+        <span class="item-head">任务分配 3 情形 &amp; 3 方法：</span>
+        <span class="sub-lead">三种情形为<span class="kw">单无人机多任务</span>、<span class="kw">多无人机多目标</span>、<span class="kw">动态目标分配</span>。怎么分活？</span>
+        <div class="sub-list">
+          <span class="sub-item">① <b>集中式</b>（一个大脑掌握全局信息，用改进粒子群 PSO 求全局最优，但中心挂了或断网就瘫痪）；</span>
+          <span class="sub-item accent">② <b>分布式</b>（靠<b>市场竞拍/拍卖合同网</b>机制各自报价抢单，<b>适合通信与计算受限场景</b>、鲁棒极强，代价是可能非全局最优）；</span>
+          <span class="sub-item">③ <b>混合式</b>（中心定大盘，成员局部微调）。</span>
+        </div>
+      </li>
+      <li>
+        <span class="item-head">为什么必须有“在线重规划”与异常处置？</span>
+        <div class="sub-list">
+          <span class="sub-item">离线规划只看旧地图；天上可能突遇浓雾、新障碍、临时禁飞区或电量告急，地面站持续监测状态/偏离/电量/通信/环境/载荷，</span>
+          <span class="sub-item warn">一旦异常立即在毫秒至秒级执行 <b>5 类应急动作</b>：<b>航线重规划、航点绕飞、任务重分配、降速/悬停/改高度、紧急返航/备降/安全迫降</b>。</span>
+        </div>
+      </li>
     </ul>
 
     <div class="act-foot">
@@ -836,34 +1124,85 @@
 
     <h3>1. 编队飞行：分类、间距规律、4 种控制法与蜂群</h3>
     <ul>
-      <li><b>3 种分类维度 &amp; 3 种交互方式</b>：按几何（<span class="kw">固定 / 自由</span>）、按数量（<span class="kw">小型 / 大规模</span>）、按间距（<span class="kw">松散 / 紧密</span>）；交互分集中式（主控从）、分布式（平等互控）、混合式（主+从共控）。</li>
-      <li><b>间距规律（极易出判断/地狱题！）</b>：速度越快、机载雷达探测距离越远 → 安全间距要越大；<b><span class="kw">紧密编队</span></b>像大雁排队利用翼尖涡省油、扩大航程（适<b>巡航</b>）；<b><span class="kw">松散编队</span></b>防相撞、安全高（适<b>城市复杂物流与攻击</b>）；注意一个反直觉细节：<b>突防时若间距过小，反而会导致突防概率下降</b>（容易被防空一锅端）！</li>
-      <li><b>构型与调整</b>：基本单元记住一对反义词——<span class="kw">跟随构型</span>（被发现概率小、侦察信息少） vs <span class="kw">菱形构型</span>（被发现概率大、侦察信息多、机间可视性好）；衍生有直线/斜线（宽域搜索，斜线适低空）、横一（高空空战）、V 形（兼顾观察通信控形）、四指（分组灵活）。遇高楼山体禁区执行<b>“分离—绕行—重聚”</b>，还可轮换领航机平衡能耗、成员失效重构。</li>
-      <li><b>4 种编队控制法怎么选？</b>
-        ① <span class="kw">领航-跟随</span>（长机带队最简单，但<b>长机一挂全盘乱套</b>）；
-        ② <span class="kw">虚拟结构</span>（全员钉死在虚拟刚体几何点上，<b>精度最高 → 百架无人机灯光表演首选</b>，代价是计算通信量大）；
-        ③ <span class="kw">基于行为</span>（把吸引/排斥/避障规则加权或优先级合成，环境适应极强，但<b>数学上难证明全局稳定性与一致性</b>）；
-        ④ <span class="kw">人工势场</span>（目标引力 + 障碍斥力，人工力 = 势场的<b>负梯度</b>，算得极快实时强，但有 <b>3 大缺点</b>：<b>局部极值、狭窄区域振荡、目标附近有障碍导致的不可达性</b>）。<br>
-        进化形态：传统编队偏中心化，而<span class="kw">蜂群</span>强调<b>去中心化、自组织</b>，单机损毁不致整体瘫痪。（附美国自主控制 1–10 级：4 级=机载航路重规划、5 级=多机协调、8 级=分布式控制、10 级=全自主集群。）
+      <li>
+        <span class="item-head">3 种分类维度 &amp; 3 种交互方式：</span>
+        <div class="sub-list">
+          <span class="sub-item">按几何（<span class="kw">固定 / 自由</span>）、按数量（<span class="kw">小型 / 大规模</span>）、按间距（<span class="kw">松散 / 紧密</span>）；</span>
+          <span class="sub-item">交互分集中式（主控从）、分布式（平等互控）、混合式（主+从共控）。</span>
+        </div>
+      </li>
+      <li>
+        <span class="item-head">间距规律（极易出判断/地狱题！）：</span>
+        <div class="sub-list">
+          <span class="sub-item">速度越快、机载雷达探测距离越远 → 安全间距要越大；</span>
+          <span class="sub-item accent"><b><span class="kw">紧密编队</span></b>像大雁排队利用翼尖涡省油、扩大航程（适<b>巡航</b>）；<b><span class="kw">松散编队</span></b>防相撞、安全高（适<b>城市复杂物流与攻击</b>）；</span>
+          <span class="sub-item warn">注意一个反直觉细节：<b>突防时若间距过小，反而会导致突防概率下降</b>（容易被防空一锅端）！</span>
+        </div>
+      </li>
+      <li>
+        <span class="item-head">构型与调整：</span>
+        <div class="sub-list">
+          <span class="sub-item">基本单元记住一对反义词——<span class="kw">跟随构型</span>（被发现概率小、侦察信息少） vs <span class="kw">菱形构型</span>（被发现概率大、侦察信息多、机间可视性好）；</span>
+          <span class="sub-item">衍生有直线/斜线（宽域搜索，斜线适低空）、横一（高空空战）、V 形（兼顾观察通信控形）、四指（分组灵活）。</span>
+          <span class="sub-item">遇高楼山体禁区执行<b>“分离—绕行—重聚”</b>，还可轮换领航机平衡能耗、成员失效重构。</span>
+        </div>
+      </li>
+      <li>
+        <span class="item-head">4 种编队控制法怎么选？</span>
+        <div class="sub-list">
+          <span class="sub-item">① <span class="kw">领航-跟随</span>（长机带队最简单，但<b>长机一挂全盘乱套</b>）；</span>
+          <span class="sub-item accent">② <span class="kw">虚拟结构</span>（全员钉死在虚拟刚体几何点上，<b>精度最高 → 百架无人机灯光表演首选</b>，代价是计算通信量大）；</span>
+          <span class="sub-item">③ <span class="kw">基于行为</span>（把吸引/排斥/避障规则加权或优先级合成，环境适应极强，但<b>数学上难证明全局稳定性与一致性</b>）；</span>
+          <span class="sub-item warn">④ <span class="kw">人工势场</span>（目标引力 + 障碍斥力，人工力 = 势场的<b>负梯度</b>，算得极快实时强，但有 <b>3 大缺点</b>：<b>局部极值、狭窄区域振荡、目标附近有障碍导致的不可达性</b>）。</span>
+        </div>
+        <span class="sub-note">进化形态：传统编队偏中心化，而<span class="kw">蜂群</span>强调<b>去中心化、自组织</b>，单机损毁不致整体瘫痪。（附美国自主控制 1–10 级：4 级=机载航路重规划、5 级=多机协调、8 级=分布式控制、10 级=全自主集群。）</span>
       </li>
     </ul>
 
     <h3>2. 航路规划：先定 8 大约束，再按演进树选算法</h3>
-    <p>
-      相比有人机，<b>无人机航路规划有 3 个特点</b>：① 地域分布控制、无真实操纵感、数据链滞后感知不完备，<b>难以人机交互实时改航</b>；② 侦察无人机往往不能反击，必须<b>最大程度规避威胁</b>；③ 无飞行员生理心理限制，可<b>长航时、低可探测、战损代价低</b>。
-    </p>
+    <div class="prose-card">
+      <span class="item-head">相比有人机，<b>无人机航路规划有 3 个特点</b>：</span>
+      <div class="sub-list">
+        <span class="sub-item">① 地域分布控制、无真实操纵感、数据链滞后感知不完备，<b>难以人机交互实时改航</b>；</span>
+        <span class="sub-item">② 侦察无人机往往不能反击，必须<b>最大程度规避威胁</b>；</span>
+        <span class="sub-item">③ 无飞行员生理心理限制，可<b>长航时、低可探测、战损代价低</b>。</span>
+      </div>
+    </div>
     <div class="box box-num">
       <span class="box-title">🔢 航路规划 8 大核心约束（没有可行约束谈不上最优！）</span>
-      <b>一、物理性能约束（飞机自身极限）</b>：① 最大总航路长度 <code>Σli ≤ Lmax</code>；② 最大可消耗燃料 <code>Fp1·t1 + Fp2·t2 ≤ Fmax &lt; F0</code>（<b>必须严格小于总油量 F0，预留安全返航余量！</b>）；③ 高度包线 <code>Hmin ≤ H ≤ Hmax</code>；④ 速度包线 <code>vmin ≤ v ≤ vmax</code>；⑤ 最大爬升/下滑角 <code>|z(i+1)-zi| / ||ai|| ≤ tanθ</code>；⑥ 最大转弯角通常 <code>φ &lt; 90°</code>；⑦ 最小航路段长度 <code>li ≥ lmin</code>（不能刚转完弯立刻再急转）。<br>
-      <b>二、任务与环境约束</b>：⑧ 目标切入角区间、航路隐蔽性（利用地形遮蔽超低空飞行降低雷达发现概率）、禁飞空域、影像匹配导航区约束与时间窗。
+      <div class="box-list">
+        <div class="box-row">
+          <span class="sub-lead"><b>一、物理性能约束（飞机自身极限）</b>：</span>
+          <span class="box-sub">① 最大总航路长度 <code>Σli ≤ Lmax</code>；</span>
+          <span class="box-sub">② 最大可消耗燃料 <code>Fp1·t1 + Fp2·t2 ≤ Fmax &lt; F0</code>（<b>必须严格小于总油量 F0，预留安全返航余量！</b>）；</span>
+          <span class="box-sub">③ 高度包线 <code>Hmin ≤ H ≤ Hmax</code>；④ 速度包线 <code>vmin ≤ v ≤ vmax</code>；</span>
+          <span class="box-sub">⑤ 最大爬升/下滑角 <code>|z(i+1)-zi| / ||ai|| ≤ tanθ</code>；</span>
+          <span class="box-sub">⑥ 最大转弯角通常 <code>φ &lt; 90°</code>；⑦ 最小航路段长度 <code>li ≥ lmin</code>（不能刚转完弯立刻再急转）。</span>
+        </div>
+        <div class="box-row">
+          <span class="sub-lead"><b>二、任务与环境约束</b>：</span>
+          <span class="box-sub">⑧ 目标切入角区间、航路隐蔽性（利用地形遮蔽超低空飞行降低雷达发现概率）、禁飞空域、影像匹配导航区约束与时间窗。</span>
+        </div>
+      </div>
     </div>
 
-    <p>
-      <b>算法家族彻底理顺（不再记混！）</b>：
-      第一路是<b>几何法</b>：通视图（连障碍顶点，适简单二维，不能表方向约束）→ <span class="kw">Voronoi 图</span>（基于对偶的 <b>Delaunay 三角形</b>：外接圆不含其他生成元 + 最大化最小角，使每条路刚好走在两侧障碍的正中线，<b>安全性最高</b>）→ <span class="kw">PRM 随机路线图</span>（复杂空间采样建图，但<b>环境一变无法局部更新、只能推倒重建</b>）。<br>
-      第二路是<b>图搜索演进（核心难点！）</b>：所有图搜索都维护待扩展的 <b>OPEN 表</b> 和已扩展的 <b>CLOSED 表</b>——<code>DFS</code>（一条路扎到底，快但不最优）→ <code>BFS</code>（一层层扩散，仅等代价图保证最少步数，费内存）→ <code>Dijkstra</code>（只看起点已走代价 <code>g(n)</code>，保证最优但四面八方盲搜，本质是最佳优先 <code>h=0</code> 的特例）→ <b><code>A*</code>（加上指向终点的指南针 <code>h(n)</code>，即 <code>f(n)=g(n)+h(n)</code>！）</b>常用 <code>h(n)</code> 距离有<b>欧氏距离、曼哈顿距离、切比雪夫距离</b>。<br>
-      点击下面 4 个按钮，肉眼看懂 <b>A* 为什么必须 <code>0 &lt; h(n) ≤ h*(n)</code></b> 以及为什么人工势场会卡死！
-    </p>
+    <div class="prose-card">
+      <span class="item-head">算法家族彻底理顺（不再记混！）：</span>
+      <span class="sub-lead">第一路是<b>几何法</b>：</span>
+      <div class="sub-list">
+        <span class="sub-item">通视图（连障碍顶点，适简单二维，不能表方向约束）→</span>
+        <span class="sub-item accent"><span class="kw">Voronoi 图</span>（基于对偶的 <b>Delaunay 三角形</b>：外接圆不含其他生成元 + 最大化最小角，使每条路刚好走在两侧障碍的正中线，<b>安全性最高</b>）→</span>
+        <span class="sub-item"><span class="kw">PRM 随机路线图</span>（复杂空间采样建图，但<b>环境一变无法局部更新、只能推倒重建</b>）。</span>
+      </div>
+      <span class="sub-lead sub-gap">第二路是<b>图搜索演进（核心难点！）</b>：所有图搜索都维护待扩展的 <b>OPEN 表</b> 和已扩展的 <b>CLOSED 表</b>——</span>
+      <div class="sub-list">
+        <span class="sub-item"><code>DFS</code>（一条路扎到底，快但不最优）→</span>
+        <span class="sub-item"><code>BFS</code>（一层层扩散，仅等代价图保证最少步数，费内存）→</span>
+        <span class="sub-item"><code>Dijkstra</code>（只看起点已走代价 <code>g(n)</code>，保证最优但四面八方盲搜，本质是最佳优先 <code>h=0</code> 的特例）→</span>
+        <span class="sub-item good"><b><code>A*</code>（加上指向终点的指南针 <code>h(n)</code>，即 <code>f(n)=g(n)+h(n)</code>！）</b>常用 <code>h(n)</code> 距离有<b>欧氏距离、曼哈顿距离、切比雪夫距离</b>。</span>
+      </div>
+      <span class="sub-note">点击下面 4 个按钮，肉眼看懂 <b>A* 为什么必须 <code>0 &lt; h(n) ≤ h*(n)</code></b> 以及为什么人工势场会卡死！</span>
+    </div>
 
     <div class="figure">
       <div class="figure-head"><span class="figure-title">图 4 · Dijkstra / 标准 A* / 过高 h(n) 丢最优 / 人工势场局部极值直观对比（点击切换）</span></div>
@@ -878,14 +1217,17 @@
       <div class="seg-note" id="astarNote"></div>
     </div>
 
-    <p>
-      <b>重要提醒（知识点 P21）</b>：当 h(n) 可采纳并满足一致性条件时 A* 可得最优路径，但 <b>A* 并不等于“永远最快”</b>，其效率取决于地图、开放表设计、启发函数与代价定义。<br>
-      顺着这张图，剩下的 4 个衍生算法一句话就记住：
-      <b>加权 A*（Weighted A*）</b>故意乘膨胀因子 <code>f=g+εh</code>（<code>ε=1</code> 即标准 A*；<code>ε&gt;1</code> 扩展更少更快，但可能牺牲最优性）；
-      <b>ARA*</b>（任意时搜索）先用大 <code>ε</code> 快速吐出一条可行路，有剩时间再调小 <code>ε</code> 慢慢变优；
-      <b>AD*（Anytime D*）</b>融合了 <b>ARA*（有限时间）+ D* Lite（动态新增障碍局部修路）</b>，专攻未知动态环境实时重规划；
-      <b>RRT</b>（快速搜索随机树）像树根一样随机采样向外长，<b>无需对空间建模</b>、探索极强，但<b>难钻狭窄通道、不完备、常非最优</b>（升级 <b>RRT*</b> 才渐近最优）；多目标复杂约束则用<b>动态规划</b>（依赖最优子结构）、非线性规划或粒子群/蚁群/遗传（通常近似最优）。
-    </p>
+    <div class="prose-card">
+      <span class="sub-item warn"><b>重要提醒（知识点 P21）</b>：当 h(n) 可采纳并满足一致性条件时 A* 可得最优路径，但 <b>A* 并不等于“永远最快”</b>，其效率取决于地图、开放表设计、启发函数与代价定义。</span>
+      <span class="sub-lead sub-gap">顺着这张图，剩下的 4 个衍生算法一句话就记住：</span>
+      <div class="sub-list">
+        <span class="sub-item"><b>加权 A*（Weighted A*）</b>故意乘膨胀因子 <code>f=g+εh</code>（<code>ε=1</code> 即标准 A*；<code>ε&gt;1</code> 扩展更少更快，但可能牺牲最优性）；</span>
+        <span class="sub-item"><b>ARA*</b>（任意时搜索）先用大 <code>ε</code> 快速吐出一条可行路，有剩时间再调小 <code>ε</code> 慢慢变优；</span>
+        <span class="sub-item accent"><b>AD*（Anytime D*）</b>融合了 <b>ARA*（有限时间）+ D* Lite（动态新增障碍局部修路）</b>，专攻未知动态环境实时重规划；</span>
+        <span class="sub-item"><b>RRT</b>（快速搜索随机树）像树根一样随机采样向外长，<b>无需对空间建模</b>、探索极强，但<b>难钻狭窄通道、不完备、常非最优</b>（升级 <b>RRT*</b> 才渐近最优）；</span>
+        <span class="sub-item">多目标复杂约束则用<b>动态规划</b>（依赖最优子结构）、非线性规划或粒子群/蚁群/遗传（通常近似最优）。</span>
+      </div>
+    </div>
 
     <h3>3. 折线飞机飞不了怎么办？——三种航路平滑与效能评价</h3>
     <p>图搜索输出的折线在拐角处是尖的，飞机受<b>最小转弯半径</b>限制根本拐不过去，必须用圆弧平滑（圆弧半径取最小或有效转弯半径）。看下面三格图，10 秒记住三种方式：</p>
@@ -930,9 +1272,13 @@
       </div>
     </div>
 
-    <p>
-      实际平滑还须兼顾<b>速度连续性、转弯半径和加速度约束</b>。平滑完成后做<b>航路评价（7 指标）</b>：航路总长度与飞行时间、碰撞风险、被探测/威胁区域影响（构成<b>生存概率 Ps</b>，由撞地概率 Pci、被探测概率 Pdi、被击毁概率 Pki 决定）、能量消耗、航路机动性、任务完成概率、以及<b>通信覆盖和应急备降能力</b>。牢记一句话：<b><span class="kw">任务完成概率</span>是在保证生存前提下完成指定任务的概率，它是生存概率的条件概率</b>（先活下来，才能干完活！）。
-    </p>
+    <div class="prose-card">
+      <div class="sub-list">
+        <span class="sub-item">实际平滑还须兼顾<b>速度连续性、转弯半径和加速度约束</b>。</span>
+        <span class="sub-item">平滑完成后做<b>航路评价（7 指标）</b>：航路总长度与飞行时间、碰撞风险、被探测/威胁区域影响（构成<b>生存概率 Ps</b>，由撞地概率 Pci、被探测概率 Pdi、被击毁概率 Pki 决定）、能量消耗、航路机动性、任务完成概率、以及<b>通信覆盖和应急备降能力</b>。</span>
+        <span class="sub-item accent">牢记一句话：<b><span class="kw">任务完成概率</span>是在保证生存前提下完成指定任务的概率，它是生存概率的条件概率</b>（先活下来，才能干完活！）。</span>
+      </div>
+    </div>
 
     <div class="act-foot">
       <span class="act-foot-text">全书最难的第四幕彻底拿下！</span>
@@ -950,20 +1296,59 @@
 
     <h3>1. 用“行业痛点 → 技术组合”秒记六大场景</h3>
     <ul>
-      <li><b>智慧农业（5 大应用 + 7 关键指标）</b>：<b>植保喷施</b>（药箱喷嘴流量控制 + RTK + 仿地雷达）、<b>作物监测</b>（多/高光谱计算 <b>NDVI</b> 识别长势病虫害）、<b>土地测绘</b>（相机 + RTK 出正射影像）、<b>授粉</b>（撒播气流控制）、<b>畜牧监测</b>（可见光/红外+AI 计数找群）。关键指标：<b>亩时效率、喷施均匀性、药液利用率、续航、补给周期、悬停稳定性和自主路径能力</b>（效率随机型条件变化，<b>无统一固定亩数</b>）。</li>
-      <li><b>智慧林业（5 大应用）</b>：病虫害疫木识别、<b>森林防火</b>（<span class="kw">红外热成像</span>穿透烟雾锁定高温点与隐蔽火情）、吊桶取水洒水、野生动植物监测、枯倒木检测与林冠三维建模。</li>
-      <li><b>低空物流（三级网络 + 目标货物）</b>：<span class="kw">干线（跨省）—支线（跨市，固定翼/复合翼）—末端（城市/县域/园区，多旋翼+机巢换电）</span>；目标货物覆盖<b>急救物资、药品冷链、快递、生鲜、生产零件和偏远地区民生物资</b>；配高能量密度电池、自主避障、数字空管、货箱识别装卸与失联返航。</li>
-      <li><b>电力巡检与安防（4 任务 + 6 技术组合）</b>：涵盖电力/风电、高速桥梁铁路、化工厂危险环境监测与边境海岸线安防；技术组合：高清可见光/变焦/<b>倾斜摄影</b>、<b>红外热成像</b>（测温差发热缺陷）、<b>LiDAR 三维点云</b>、高光谱/气体传感、RTK+图像配准+<b>AI 自动缺陷识别</b>及自动报表告警闭环。</li>
-      <li><b>应急救援、消防防灾、文旅表演与边境巡逻</b>：应急救援承担态势获取、热源定位、<b>通信中继</b>、物资投送、<b>水面/山区/岛礁</b>难达运输与电网道路灾后评估；消防防灾面向森林、<b>老旧小区</b>、古城区和山区（早期火情预警、火线蔓延、隐蔽火源/短路风险、灭火投放、坍塌灾后评估）；文旅与城市服务含景区游览、<b>热气球/滑翔伞/直升机/载人 eVTOL</b>、灯光表演、空中宣传与河道施工监测（须同时关注体验、安全、噪声、隐私、空域、观众隔离、天气和应急撤离）；边境巡逻兼顾隐蔽、能源、通信、切入方向与失联安全行为。</li>
+      <li>
+        <span class="item-head">智慧农业（5 大应用 + 7 关键指标）：</span>
+        <div class="sub-list">
+          <span class="sub-item"><b>植保喷施</b>（药箱喷嘴流量控制 + RTK + 仿地雷达）、<b>作物监测</b>（多/高光谱计算 <b>NDVI</b> 识别长势病虫害）、<b>土地测绘</b>（相机 + RTK 出正射影像）、<b>授粉</b>（撒播气流控制）、<b>畜牧监测</b>（可见光/红外+AI 计数找群）。</span>
+        </div>
+        <span class="sub-note">关键指标：<b>亩时效率、喷施均匀性、药液利用率、续航、补给周期、悬停稳定性和自主路径能力</b>（效率随机型条件变化，<b>无统一固定亩数</b>）。</span>
+      </li>
+      <li>
+        <span class="item-head">智慧林业（5 大应用）：</span>
+        病虫害疫木识别、<b>森林防火</b>（<span class="kw">红外热成像</span>穿透烟雾锁定高温点与隐蔽火情）、吊桶取水洒水、野生动植物监测、枯倒木检测与林冠三维建模。
+      </li>
+      <li>
+        <span class="item-head">低空物流（三级网络 + 目标货物）：</span>
+        <div class="sub-list">
+          <span class="sub-item accent"><span class="kw">干线（跨省）—支线（跨市，固定翼/复合翼）—末端（城市/县域/园区，多旋翼+机巢换电）</span>；</span>
+          <span class="sub-item">目标货物覆盖<b>急救物资、药品冷链、快递、生鲜、生产零件和偏远地区民生物资</b>；</span>
+          <span class="sub-item">配高能量密度电池、自主避障、数字空管、货箱识别装卸与失联返航。</span>
+        </div>
+      </li>
+      <li>
+        <span class="item-head">电力巡检与安防（4 任务 + 6 技术组合）：</span>
+        <div class="sub-list">
+          <span class="sub-item">涵盖电力/风电、高速桥梁铁路、化工厂危险环境监测与边境海岸线安防；</span>
+          <span class="sub-item accent">技术组合：高清可见光/变焦/<b>倾斜摄影</b>、<b>红外热成像</b>（测温差发热缺陷）、<b>LiDAR 三维点云</b>、高光谱/气体传感、RTK+图像配准+<b>AI 自动缺陷识别</b>及自动报表告警闭环。</span>
+        </div>
+      </li>
+      <li>
+        <span class="item-head">应急救援、消防防灾、文旅表演与边境巡逻：</span>
+        <div class="sub-list">
+          <span class="sub-item">应急救援承担态势获取、热源定位、<b>通信中继</b>、物资投送、<b>水面/山区/岛礁</b>难达运输与电网道路灾后评估；</span>
+          <span class="sub-item">消防防灾面向森林、<b>老旧小区</b>、古城区和山区（早期火情预警、火线蔓延、隐蔽火源/短路风险、灭火投放、坍塌灾后评估）；</span>
+          <span class="sub-item">文旅与城市服务含景区游览、<b>热气球/滑翔伞/直升机/载人 eVTOL</b>、灯光表演、空中宣传与河道施工监测（须同时关注体验、安全、噪声、隐私、空域、观众隔离、天气和应急撤离）；</span>
+          <span class="sub-item">边境巡逻兼顾隐蔽、能源、通信、切入方向与失联安全行为。</span>
+        </div>
+      </li>
     </ul>
 
     <h3>2. 产业链一条流水线 + 痛点、趋势与 5 大技术方向</h3>
-    <p>
-      把造一架飞机到上线运营按时间排成一条流水线：<b>上游（原材料与核心部件）</b>：碳纤维/复合材料、电池、电机、芯片、传感器/陀螺仪/云台、飞控/AI算法、CAx/EDA/<b>PLM</b> 设计研发工具 → <b>中游（整机制造与集成）</b>：<span class="kw">主机厂</span>（无人机/eVTOL/直升机）、推进/飞控/地面站、<b>系统集成</b>、试验试飞与适航 → <b>下游（基建与运营赚钱）</b>：<span class="kw">低空交管服务</span>、起降充换电设施、数据监管、飞培维修及各行业运营。
-    </p>
-    <p>
-      当前面临的核心挑战与制约：法规标准和空域管理精细化不足（“看不见管不住”）、核心技术待突破（电池续航载荷与<b>极端环境可靠性</b>、视距外通信抗干扰）、商业模式与基础设施成本高、适航责任体系与<b>人员培训/维修保障/应急处置体系</b>仍需加强。宏观趋势为：矢量推进型 eVTOL 成主流、电池与氢能突破、低空交通数字化网联化智能化、载人客运逐步落地；工程 <b>5 大技术方向</b>：<b>自主控制与智能化、机载设备小型化轻量化、多传感器融合、新型能源与分布式推进、低成本高可靠可维护硬件系统</b>。
-    </p>
+    <div class="prose-card">
+      <span class="sub-lead">把造一架飞机到上线运营按时间排成一条流水线：</span>
+      <div class="sub-list">
+        <span class="sub-item"><b>上游（原材料与核心部件）</b>：碳纤维/复合材料、电池、电机、芯片、传感器/陀螺仪/云台、飞控/AI算法、CAx/EDA/<b>PLM</b> 设计研发工具 →</span>
+        <span class="sub-item accent"><b>中游（整机制造与集成）</b>：<span class="kw">主机厂</span>（无人机/eVTOL/直升机）、推进/飞控/地面站、<b>系统集成</b>、试验试飞与适航 →</span>
+        <span class="sub-item good"><b>下游（基建与运营赚钱）</b>：<span class="kw">低空交管服务</span>、起降充换电设施、数据监管、飞培维修及各行业运营。</span>
+      </div>
+    </div>
+    <div class="prose-card">
+      <div class="sub-list">
+        <span class="sub-item warn">当前面临的核心挑战与制约：法规标准和空域管理精细化不足（“看不见管不住”）、核心技术待突破（电池续航载荷与<b>极端环境可靠性</b>、视距外通信抗干扰）、商业模式与基础设施成本高、适航责任体系与<b>人员培训/维修保障/应急处置体系</b>仍需加强。</span>
+        <span class="sub-item">宏观趋势为：矢量推进型 eVTOL 成主流、电池与氢能突破、低空交通数字化网联化智能化、载人客运逐步落地；</span>
+        <span class="sub-item accent">工程 <b>5 大技术方向</b>：<b>自主控制与智能化、机载设备小型化轻量化、多传感器融合、新型能源与分布式推进、低成本高可靠可维护硬件系统</b>。</span>
+      </div>
+    </div>
 
     <h3>3. 低空防控：为什么“低慢小”难抓？AOA 和 TDOA 一图永不混！</h3>
     <p>
@@ -1041,17 +1426,50 @@
       <table class="compact">
         <thead><tr><th style="width:18%">数字线</th><th>按从小到大顺口溜一次记全</th></tr></thead>
         <tbody>
-          <tr><td><b>高度线（米）</b></td><td><span class="num">50m</span>(微型适飞) → <span class="num">120m</span>(管制真高红线 / 轻小型适飞) → <span class="num">300m</span>(融合需批上限 / 2026新民航法分级线) → <span class="num">1000m</span>(低空原则上限) → <span class="num">5880m</span>(经典高原题地面海拔) → <span class="num">6000m</span>(G/W非管制总海拔原则上限，A类高空底线)。</td></tr>
-          <tr><td><b>重量线（kg）</b></td><td><span class="num">&lt;0.25</span>(微空机) → <span class="num">≤4 且 ≤7</span>(轻空机且MTOW) → <span class="num">≤15 或 ≤25</span>(小，起须执照) → <span class="num">≤150</span>(中型上限；常规农用豁免上限) → <span class="num">&gt;150</span>(大型)。</td></tr>
-          <tr><td><b>时间线（年）</b></td><td>~<span class="num">2006</span>(探索) → <span class="num">2006–2020</span>(规范) → <span class="num">2018</span>(民航局从AOPA收回直管) → <span class="num">2021~今</span>(普及) → <span class="num">2023.12.21</span>(《国家空域基础分类方法》) → <span class="num">2024.1.1</span>(761号令《暂行条例》元年) → <span class="num">2026.5.1</span>(两项国标一机一码) → <span class="num">2026.7.1</span>(新《民用航空法》300m分级) → <span class="num">2026.11.15</span>(北京全域禁飞禁存)。</td></tr>
-          <tr><td><b>物理/工程数</b></td><td>标准气压面 <span class="num">1013.25 hPa</span>；低慢小 RCS <span class="num">0.01–0.1 m²</span>、高 50–500m、速 5–30m/s；电动 LiPo ~<span class="num">250 Wh/kg</span>(25–40min) vs 油动 ~<span class="num">13000 Wh/kg</span>；避障毫米波 <span class="num">77 GHz</span>；航路最大转弯角通常 <span class="num">φ &lt; 90°</span>；A* 启发边界 <span class="num">0 &lt; h(n) ≤ h*(n)</span>；燃料余量 <span class="num">Fp1·t1 + Fp2·t2 ≤ Fmax &lt; F0</span>。</td></tr>
+          <tr><td><b>高度线（米）</b></td><td>
+            <span class="cell-row"><span class="num">50m</span>(微型适飞) →</span>
+            <span class="cell-row"><span class="num">120m</span>(管制真高红线 / 轻小型适飞) →</span>
+            <span class="cell-row"><span class="num">300m</span>(融合需批上限 / 2026新民航法分级线) →</span>
+            <span class="cell-row"><span class="num">1000m</span>(低空原则上限) →</span>
+            <span class="cell-row"><span class="num">5880m</span>(经典高原题地面海拔) →</span>
+            <span class="cell-row"><span class="num">6000m</span>(G/W非管制总海拔原则上限，A类高空底线)。</span>
+          </td></tr>
+          <tr><td><b>重量线（kg）</b></td><td>
+            <span class="cell-row"><span class="num">&lt;0.25</span>(微空机) →</span>
+            <span class="cell-row"><span class="num">≤4 且 ≤7</span>(轻空机且MTOW) →</span>
+            <span class="cell-row"><span class="num">≤15 或 ≤25</span>(小，起须执照) →</span>
+            <span class="cell-row"><span class="num">≤150</span>(中型上限；常规农用豁免上限) →</span>
+            <span class="cell-row"><span class="num">&gt;150</span>(大型)。</span>
+          </td></tr>
+          <tr><td><b>时间线（年）</b></td><td>
+            <span class="cell-row">~<span class="num">2006</span>(探索) → <span class="num">2006–2020</span>(规范) → <span class="num">2018</span>(民航局从AOPA收回直管) → <span class="num">2021~今</span>(普及) →</span>
+            <span class="cell-row"><span class="num">2023.12.21</span>(《国家空域基础分类方法》) →</span>
+            <span class="cell-row"><span class="num">2024.1.1</span>(761号令《暂行条例》元年) →</span>
+            <span class="cell-row"><span class="num">2026.5.1</span>(两项国标一机一码) →</span>
+            <span class="cell-row"><span class="num">2026.7.1</span>(新《民用航空法》300m分级) →</span>
+            <span class="cell-row"><span class="num">2026.11.15</span>(北京全域禁飞禁存)。</span>
+          </td></tr>
+          <tr><td><b>物理/工程数</b></td><td>
+            <span class="cell-row">标准气压面 <span class="num">1013.25 hPa</span>；</span>
+            <span class="cell-row">低慢小 RCS <span class="num">0.01–0.1 m²</span>、高 50–500m、速 5–30m/s；</span>
+            <span class="cell-row">电动 LiPo ~<span class="num">250 Wh/kg</span>(25–40min) vs 油动 ~<span class="num">13000 Wh/kg</span>；</span>
+            <span class="cell-row">避障毫米波 <span class="num">77 GHz</span>；航路最大转弯角通常 <span class="num">φ &lt; 90°</span>；</span>
+            <span class="cell-row">A* 启发边界 <span class="num">0 &lt; h(n) ≤ h*(n)</span>；燃料余量 <span class="num">Fp1·t1 + Fp2·t2 ≤ Fmax &lt; F0</span>。</span>
+          </td></tr>
         </tbody>
       </table>
     </div>
     <div class="box box-chain" style="margin-top:14px;">
       <span class="box-title">🧩 考场综合答题总心法：「六问法」万能框架（知识点 P31 原文）</span>
-      遇到任何综合简答或分析题，脑子里按这 6 问扫一遍，绝对漏不掉采分点：<br>
-      ① <b>是什么</b>（定义与边界）→ ② <b>由什么组成</b>（系统/模块/环节）→ ③ <b>怎么工作</b>（原理/流程/算法）→ ④ <b>有什么特点</b>（优点/局限/适用条件）→ ⑤ <b>用在哪里</b>（农业/物流/应急/巡检等场景）→ ⑥ <b>受什么约束</b>（法规/空域/性能/安全/成本/环境）。
+      <span class="sub-lead">遇到任何综合简答或分析题，脑子里按这 6 问扫一遍，绝对漏不掉采分点：</span>
+      <div class="box-list">
+        <div class="box-row">① <b>是什么</b>（定义与边界）→</div>
+        <div class="box-row">② <b>由什么组成</b>（系统/模块/环节）→</div>
+        <div class="box-row">③ <b>怎么工作</b>（原理/流程/算法）→</div>
+        <div class="box-row">④ <b>有什么特点</b>（优点/局限/适用条件）→</div>
+        <div class="box-row">⑤ <b>用在哪里</b>（农业/物流/应急/巡检等场景）→</div>
+        <div class="box-row">⑥ <b>受什么约束</b>（法规/空域/性能/安全/成本/环境）。</div>
+      </div>
     </div>
     <div class="act-foot">
       <span class="act-foot-text">现在带着这套完整逻辑回背诵台刷题，你会发现每一题都变得透明！</span>
