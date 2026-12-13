@@ -666,8 +666,9 @@
         <span class="brand-stat">简答 <b class="g" id="statSaDone">0</b>/<b id="statSaTotal">32</b> · 错题 <b class="r" id="statWrong">0</b></span>
       </div>
       <div class="top-actions">
+        <a class="btn btn-sm" href="guide.html" style="text-decoration:none;" title="打开全知识点逻辑串联精讲书">📖 精讲</a>
         <button class="btn btn-sm" id="clozeToggleBtn" title="浏览页一键挖空关键词（不影响专注模式）">👁 挖空：关</button>
-        <button class="btn btn-sm btn-primary" id="globalFocusBtn">🎯 专注背诵</button>
+        <button class="btn btn-sm btn-primary" id="globalFocusBtn">🎯 专注</button>
         <button class="btn btn-sm btn-print" onclick="window.print()">🖨 打印</button>
       </div>
     </div>
@@ -2620,6 +2621,18 @@ renderShortAnswers();
 renderAnalysis();
 renderQuiz();
 updateGlobalStats();
+
+// Support deep-links from guide.html (e.g. #focus=facts or #tab=quiz)
+(function handleInitialHash() {
+  const h = (window.location.hash || '').replace(/^#/, '');
+  if (h.startsWith('focus=')) {
+    const d = h.slice(6);
+    if (['sa','facts','fill','analysis'].includes(d)) openFocus(d);
+  } else if (h.startsWith('tab=')) {
+    const t = h.slice(4);
+    if (['overview','concepts','short','analysis','quiz'].includes(t)) switchTab(t);
+  }
+})();
 </script>
 </body>
 </html>
